@@ -42,8 +42,8 @@ ORDER BY cm.count DESC;
 
 ## Depois de executar
 
-- Salvar as capturas em `entrega/grafos/screenshots/`.
+- Salvar as capturas em `docs/grafos/screenshots/`.
 - Atualizar `resultados_grafos.md` com os valores reais retornados.
-- Marcar o item 3 em `pendencias_opcionais.md` como concluído.
+- Marcar o item 3 em `docs/pendencias.md` como concluído.
 
 > O ambiente desta máquina não possui Docker nem Neo4j instalado; por isso a execução ficou preparada mas pendente de um ambiente Neo4j.

@@ -53,27 +53,20 @@ São duas fontes institucionais: Statistics Canada fornece os datasets de imigra
 ├── planning/
 │   └── project_plan.html           # plano das 4 entregas
 ├── docs/
-│   ├── dw_canada.pdf               # trabalho escrito final (83 páginas, Apêndice A)
-│   ├── dw_canada.docx              # fonte editável (Google Docs), com Seção 10 e Apêndice A
+│   ├── index.html                  # site interativo / apresentação das 4 entregas
+│   ├── dw_canada.pdf               # trabalho escrito final (83 páginas, Apêndices A e B)
+│   ├── dw_canada.docx              # fonte editável (Google Docs), com Seção 11
 │   ├── slides/                     # apresentação HTML atual (14 seções)
 │   ├── consultas-analiticas.html   # dashboard das consultas
+│   ├── grafos/                     # modelo Arrows.app, Cypher/PGQL, result sets e imagens
 │   ├── dicionario_oltp.md
 │   ├── eda_oltp.md
 │   ├── modelo_dimensional.md
 │   ├── dicionario_dw.md
 │   ├── etl_planos.md
-│   ├── pendencias_entrega3_oracle.md
-│   ├── pendencias_entrega4_grafos.md
+│   ├── roteiro_video_cargas.md
+│   ├── pendencias.md               # status consolidado + guia Oracle
 │   └── figuras/
-├── entrega/
-│   ├── index.html                  # site interativo / apresentação das 4 entregas
-│   ├── LEIA-ME.md                  # índice do pacote
-│   ├── pendencias.md               # status da Entrega 4
-│   ├── dw_canada.pdf / dw_canada.docx
-│   ├── grafos/                     # modelo Arrows.app, Cypher/PGQL, result sets e imagens
-│   ├── slides/ · dashboard/ · docs/ · planning/
-│   ├── etl/ · sql/ · evidencias/
-│   └── README.md
 ├── sql/
 │   ├── script_oracle.sql           # DDL do DW
 │   ├── consultas_analiticas_oracle.sql  # Q01–Q10
@@ -86,7 +79,6 @@ São duas fontes institucionais: Statistics Canada fornece os datasets de imigra
 ├── tools/apoio_nao_avaliado/       # scripts de reprodução, fora da avaliação
 ├── raw/                            # brutos versionados (ZIP de imigração fora do Git)
 ├── filtered/                       # extrações e filtros
-├── resumo_do_projeto.txt
 └── canada_provinces_brazil_software_developer_wages.csv
 ```
 
@@ -111,9 +103,9 @@ cd docs && python -m http.server 8765
 ## Status das entregas
 
 - **Entrega 1 — projeto e desenho:** concluída (slides, trabalho escrito, dicionários, EDA, modelo Star Schema e script SQL Oracle).
-- **Entrega 2 — ETL:** concluída; execução Oracle registrada em `evidence/oracle/` (ver `docs/pendencias_entrega3_oracle.md`).
-- **Entrega 3 — dashboards:** painéis e consultas prontos; evidências Oracle em `evidence/oracle/` (ver `docs/pendencias_entrega3_oracle.md`).
-- **Entrega 4 — grafos:** concluída — modelo Arrows.app, consultas Cypher/PGQL, result sets e comparação com dashboards em `entrega/grafos/`; site interativo consolidado em `entrega/index.html` (ver `docs/pendencias_entrega4_grafos.md`).
+- **Entrega 2 — ETL:** concluída; execução Oracle registrada em `evidence/oracle/` (ver `docs/pendencias.md`).
+- **Entrega 3 — dashboards:** painéis e consultas prontos; evidências Oracle em `evidence/oracle/` (ver `docs/pendencias.md`).
+- **Entrega 4 — grafos:** concluída — modelo Arrows.app, consultas Cypher/PGQL, result sets e comparação com dashboards em `docs/grafos/`; site interativo consolidado em `docs/index.html` (ver `docs/pendencias.md`).
 
 ## Evidências Oracle
 
@@ -129,9 +121,9 @@ cd docs && python -m http.server 8765
 - As consultas Q01–Q10 foram executadas no Oracle; os prints estão no **Apêndice A** do PDF (`docs/dw_canada.pdf`, 83 páginas) e em `evidence/oracle/screenshots/`.
 - O DOCX `docs/dw_canada.docx` é a fonte editável compatível com Google Docs, com a Seção 10 e o Apêndice A.
 - O dashboard e a planilha mantêm dados estáticos, mas os valores foram conferidos contra os exports Oracle (`q01.csv`…`q10.csv`); a origem já está declarada como Oracle.
-- Ainda falta apenas o **commit/push** da branch `segunda-entrega-correcao`. O sumário do PDF/DOCX deve ser atualizado no Google Docs.
+- Ainda falta apenas o **merge na `main`** para o GitHub Pages publicar o site. O sumário do PDF/DOCX deve ser atualizado no Google Docs.
 - O vídeo antigo (`PRIMEIRA NOTA`) não é usado como prova desta entrega: ele mostra outro job, outra conexão e outro schema.
-- Registro completo: `docs/pendencias_entrega3_oracle.md` (Oracle) e `docs/pendencias_entrega4_grafos.md` (grafos). Pacote final: `entrega/` (site `entrega/index.html`).
+- Registro completo: `docs/pendencias.md` (Oracle + grafos). Site único/apresentação: `docs/index.html`.
 
 ## Fontes preservadas sem modificação
 
