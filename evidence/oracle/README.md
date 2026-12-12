@@ -70,6 +70,50 @@ Resultados principais:
 - Q09: Quebec 61,1; Ontario 54,2.
 - Q10: PEI com referência regional ER1110; Yukon, NWT e Nunavut sem salário provincial.
 
+## Passo a passo da execução das consultas
+
+As 10 consultas estão em `sql/consultas_analiticas_oracle.sql` e foram executadas em **11/12/2026** no Oracle 21c XE (PDB `XEPDB1`, usuário `DW_CANADA`), após a carga do ETL.
+
+### 1. Conectar ao Oracle
+
+```bash
+sqlplus DW_CANADA/<senha>@//localhost:1521/XEPDB1
+```
+
+### 2. Executar as 10 consultas e capturar o log
+
+```sql
+SET PAGESIZE 200 LINESIZE 200
+SPOOL evidence/oracle/08_consultas_q01_q10.log
+@sql/consultas_analiticas_oracle.sql
+SPOOL OFF
+```
+
+O log `08_consultas_q01_q10.log` registra o resultado de cada consulta com **0 erros** `ORA-`/`SP2-` (a saída do SQL*Plus usa `X linhas selecionadas`, e os decimais aparecem com vírgula — ex.: Q01 `52,4` — por causa do NLS).
+
+### 3. Exportar cada resultado para CSV
+
+Um script Python (`oracledb`) lê o arquivo `.sql`, separa os blocos `-- Q01` … `-- Q10`, executa cada consulta no schema `DW_CANADA` e grava o resultado em `q01.csv` … `q10.csv`. O console da exportação foi preservado em `q_export_console.txt`:
+
+```text
+Exportando Q01
+"POSICAO","NM_PROVINCIA","VL_SALARIO_MEDIANO","VL_SALARIO_MINIMO","VL_SALARIO_MAXIMO"
+1,"British Columbia",52.4,31.25,84.13
+...
+```
+
+> Nos CSVs os decimais saem com **ponto** (`52.4`); no SQL*Plus aparecem com **vírgula** (`52,4`). São os mesmos valores — apenas a formatação difere.
+
+### 4. Gerar os prints (screenshots)
+
+Os arquivos `screenshots/q01.png` … `q10.png` foram renderizados a partir dos CSVs por um script PIL: cada imagem traz o cabeçalho “Oracle Database 21c XE · DW_CANADA · XEPDB1”, a consulta e a tabela de resultado. São essas imagens que ilustram o Apêndice A do PDF.
+
+### 5. Validar
+
+- `08_consultas_q01_q10.log`: 0 erros `ORA-`/`SP2-`.
+- `q01.csv` … `q10.csv`: 10 exports presentes.
+- Resultados conferidos contra o dashboard (`docs/consultas-analiticas.html`) e as Figuras 7–16 do trabalho escrito.
+
 ## Observações técnicas
 
 - O `JOB_CARGA_DW.kjb` foi ajustado ao formato do PDI 9.4 (`<hops>`, parâmetros propagados e `InsertUpdate`/`DBLookup` no formato novo).
