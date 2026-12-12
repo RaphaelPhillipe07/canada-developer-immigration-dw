@@ -1,0 +1,10 @@
+ETL do Data Warehouse Canadá
+
+A pasta etl/ contém JOB_CARGA_DW.kjb, 16 transformações e o guia de execução (etl/README.md). Os arquivos vêm da main do repositório do projeto no commit 9af62f9.
+
+1. Em um ambiente Oracle de teste, configure o schema conforme sql/script_oracle.sql.
+2. Baixe https://www150.statcan.gc.ca/n1/en/tbl/csv/98100307-eng.zip e extraia 98100307.csv. Os CSVs brutos de salários e habitação estão na pasta raw/ ao lado de etl/ e sql/.
+3. No Spoon, configure a conexão DW_CANADA conforme etl/README.md e informe o caminho absoluto de raw/ em RAW_DIR. Aponte IMIGRACAO_CSV para o arquivo bruto 98100307.csv extraído.
+4. Abra etl/JOB_CARGA_DW.kjb e execute. Confira os logs e contagens antes de executar sql/consultas_analiticas_oracle.sql.
+
+As contagens do guia são referências esperadas. A execução Oracle está registrada em evidence/oracle/ (DDL, carga, recarga e consultas Q01–Q10). O passo a passo completo está em docs/pendencias_entrega3_oracle.md.

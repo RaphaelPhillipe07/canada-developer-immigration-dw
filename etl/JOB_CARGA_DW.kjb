@@ -13,12 +13,12 @@
   <parameters>
     <parameter>
       <name>RAW_DIR</name>
-      <default_value>raw</default_value>
+      <default_value>C:/Users/User/Documents/canada-developer-immigration-dw/raw</default_value>
       <description>Diretorio com os CSVs brutos</description>
     </parameter>
     <parameter>
       <name>IMIGRACAO_CSV</name>
-      <default_value>raw/98100307_extracted/98100307.csv</default_value>
+      <default_value>C:/Users/User/Documents/canada-developer-immigration-dw/raw/98100307_extracted/98100307.csv</default_value>
       <description>Caminho do CSV extraido do ZIP de imigracao</description>
     </parameter>
   </parameters>
@@ -27,7 +27,7 @@
     <server>${DW_HOST}</server>
     <type>ORACLE</type>
     <access>Native</access>
-    <database>${DW_SID}</database>
+    <database>/XEPDB1</database>
     <port>${DW_PORT}</port>
     <username>${DW_USER}</username>
     <password>Encrypted </password>
@@ -49,25 +49,25 @@
       <attribute><code>STREAM_RESULTS</code><attribute>Y</attribute></attribute>
     </attributes>
   </connection>
-  <order>
-    <hop><from>START</from><to>TR_STG_JOB_BANK</to><enabled>Y</enabled></hop>
-    <hop><from>TR_STG_JOB_BANK</from><to>TR_STG_IMIGRACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_STG_IMIGRACAO</from><to>TR_STG_HABITACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_STG_HABITACAO</from><to>TR_DIM_PROVINCIA</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_PROVINCIA</from><to>TR_DIM_OCUPACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_OCUPACAO</from><to>TR_DIM_TEMPO_SALARIO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_TEMPO_SALARIO</from><to>TR_DIM_DISPONIBILIDADE_SALARIO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_DISPONIBILIDADE_SALARIO</from><to>TR_DIM_TEMPO_CENSO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_TEMPO_CENSO</from><to>TR_DIM_PAIS_NASCIMENTO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_PAIS_NASCIMENTO</from><to>TR_DIM_PERIODO_IMIGRACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_PERIODO_IMIGRACAO</from><to>TR_DIM_TENENCIA</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_TENENCIA</from><to>TR_DIM_INDICADOR_HABITACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_INDICADOR_HABITACAO</from><to>TR_DIM_FONTE</to><enabled>Y</enabled></hop>
-    <hop><from>TR_DIM_FONTE</from><to>TR_FATO_SALARIO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_FATO_SALARIO</from><to>TR_FATO_IMIGRACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_FATO_IMIGRACAO</from><to>TR_FATO_HABITACAO</to><enabled>Y</enabled></hop>
-    <hop><from>TR_FATO_HABITACAO</from><to>SUCCESS</to><enabled>Y</enabled></hop>
-  </order>
+  <hops>
+    <hop><from>START</from><to>TR_STG_JOB_BANK</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_STG_JOB_BANK</from><to>TR_STG_IMIGRACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_STG_IMIGRACAO</from><to>TR_STG_HABITACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_STG_HABITACAO</from><to>TR_DIM_PROVINCIA</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_PROVINCIA</from><to>TR_DIM_OCUPACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_OCUPACAO</from><to>TR_DIM_TEMPO_SALARIO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_TEMPO_SALARIO</from><to>TR_DIM_DISPONIBILIDADE_SALARIO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_DISPONIBILIDADE_SALARIO</from><to>TR_DIM_TEMPO_CENSO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_TEMPO_CENSO</from><to>TR_DIM_PAIS_NASCIMENTO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_PAIS_NASCIMENTO</from><to>TR_DIM_PERIODO_IMIGRACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_PERIODO_IMIGRACAO</from><to>TR_DIM_TENENCIA</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_TENENCIA</from><to>TR_DIM_INDICADOR_HABITACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_INDICADOR_HABITACAO</from><to>TR_DIM_FONTE</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_DIM_FONTE</from><to>TR_FATO_SALARIO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_FATO_SALARIO</from><to>TR_FATO_IMIGRACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_FATO_IMIGRACAO</from><to>TR_FATO_HABITACAO</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+    <hop><from>TR_FATO_HABITACAO</from><to>SUCCESS</to><from_nr>0</from_nr><to_nr>0</to_nr><enabled>Y</enabled><evaluation>Y</evaluation><unconditional>Y</unconditional></hop>
+  </hops>
   <job-log-table>
     <connection/>
     <schema/>
@@ -126,7 +126,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_STG_JOB_BANK.ktr</filename>
       <transname>TR_STG_JOB_BANK</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -159,7 +159,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_STG_IMIGRACAO.ktr</filename>
       <transname>TR_STG_IMIGRACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -192,7 +192,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_STG_HABITACAO.ktr</filename>
       <transname>TR_STG_HABITACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -225,7 +225,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_PROVINCIA.ktr</filename>
       <transname>TR_DIM_PROVINCIA</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -258,7 +258,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_OCUPACAO.ktr</filename>
       <transname>TR_DIM_OCUPACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -291,7 +291,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_TEMPO_SALARIO.ktr</filename>
       <transname>TR_DIM_TEMPO_SALARIO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -324,7 +324,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_DISPONIBILIDADE_SALARIO.ktr</filename>
       <transname>TR_DIM_DISPONIBILIDADE_SALARIO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -357,7 +357,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_TEMPO_CENSO.ktr</filename>
       <transname>TR_DIM_TEMPO_CENSO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -390,7 +390,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_PAIS_NASCIMENTO.ktr</filename>
       <transname>TR_DIM_PAIS_NASCIMENTO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -423,7 +423,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_PERIODO_IMIGRACAO.ktr</filename>
       <transname>TR_DIM_PERIODO_IMIGRACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -456,7 +456,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_TENENCIA.ktr</filename>
       <transname>TR_DIM_TENENCIA</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -489,7 +489,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_INDICADOR_HABITACAO.ktr</filename>
       <transname>TR_DIM_INDICADOR_HABITACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -522,7 +522,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_DIM_FONTE.ktr</filename>
       <transname>TR_DIM_FONTE</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -555,7 +555,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_FATO_SALARIO.ktr</filename>
       <transname>TR_FATO_SALARIO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -588,7 +588,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_FATO_IMIGRACAO.ktr</filename>
       <transname>TR_FATO_IMIGRACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>
@@ -621,7 +621,7 @@
       <filename>${Internal.Entry.Current.Directory}/TR_FATO_HABITACAO.ktr</filename>
       <transname>TR_FATO_HABITACAO</transname>
       <arg_from_previous>N</arg_from_previous>
-      <params_from_previous>N</params_from_previous>
+      <params_from_previous>Y</params_from_previous>
       <exec_per_row>N</exec_per_row>
       <clear_rows>N</clear_rows>
       <clear_files>N</clear_files>

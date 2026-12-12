@@ -10,8 +10,8 @@ DEFINE DW_DATAFILE = 'ts_dw_dados01.dbf'
 DEFINE DW_INDEXFILE = 'ts_dw_indices01.dbf'
 
 CREATE TABLESPACE TS_DW_DADOS
-    DATAFILE '&DW_DATAFILE' SIZE 200M
-    AUTOEXTEND ON NEXT 20M MAXSIZE 2G
+    DATAFILE '&DW_DATAFILE' SIZE 2G
+    AUTOEXTEND ON NEXT 200M MAXSIZE 20G
     EXTENT MANAGEMENT LOCAL
     SEGMENT SPACE MANAGEMENT AUTO;
 
@@ -27,7 +27,8 @@ CREATE TABLESPACE TS_DW_INDICES
 -- PRÉ-REQUISITO: executar por usuário com privilégio DBA.
 -- Cria o owner/schema do DW e concede os privilégios mínimos e quota.
 -- Ajuste a senha e o tablespace temporário conforme o ambiente.
-CREATE USER DW_CANADA IDENTIFIED BY "DwCanada#2026"
+-- Defina DW_PASSWORD antes de executar (SQL*Plus: DEFINE DW_PASSWORD = 'sua_senha') ou informe quando solicitado.
+CREATE USER DW_CANADA IDENTIFIED BY "&DW_PASSWORD"
     DEFAULT TABLESPACE TS_DW_DADOS
     TEMPORARY TABLESPACE TEMP
     QUOTA UNLIMITED ON TS_DW_DADOS
@@ -37,7 +38,6 @@ GRANT CREATE SESSION  TO DW_CANADA;
 GRANT CREATE TABLE    TO DW_CANADA;
 GRANT CREATE SEQUENCE TO DW_CANADA;
 GRANT CREATE TRIGGER  TO DW_CANADA;
-GRANT CREATE INDEX    TO DW_CANADA;
 GRANT CREATE VIEW     TO DW_CANADA;
 
 -- A partir daqui, executar conectado como DW_CANADA (owner do schema),
@@ -232,7 +232,7 @@ CREATE TABLE dim_periodo_imigracao (
 CREATE TABLE dim_tenencia (
     sk_tenencia NUMBER(10)  CONSTRAINT NN_DIM_TENENCIA_SK NOT NULL,
     cd_tenencia VARCHAR2(10) CONSTRAINT NN_DIM_TENENCIA_CD NOT NULL,
-    ds_tenencia VARCHAR2(60) CONSTRAINT NN_DIM_TENENCIA_DS NOT NULL,
+    ds_tenencia VARCHAR2(120) CONSTRAINT NN_DIM_TENENCIA_DS NOT NULL,
     CONSTRAINT PK_DIM_TENENCIA PRIMARY KEY (sk_tenencia)
         USING INDEX TABLESPACE TS_DW_INDICES,
     CONSTRAINT AK_DIM_TENENCIA UNIQUE (cd_tenencia)
@@ -460,39 +460,8 @@ END;
 /
 
 -- ==============================
--- DEMONSTRAÇÃO DO USO DAS SEQUENCES
+-- FIM DO DDL
 -- ==============================
--- As sequences SEQ_DIM_* são consumidas pelos gatilhos BEFORE INSERT
--- (TRG_DIM_*) quando a carga não informa a chave substituta. Exemplo:
--- o INSERT abaixo NÃO informa sk_provincia; o gatilho atribui
--- SEQ_DIM_PROVINCIA.NEXTVAL automaticamente.
-
-INSERT INTO dim_provincia (cd_dguid, nm_provincia, sg_provincia_jobbank, nm_pais)
-VALUES ('2021A000235', 'Ontario', 'ON', 'Canada');
-
--- Uso explícito da sequence (chamada direta a NEXTVAL).
-INSERT INTO dim_fonte (sk_fonte, cd_fonte, nm_fonte, ds_url, dt_extracao, ds_checksum)
-VALUES (SEQ_DIM_FONTE.NEXTVAL, 'JOB_BANK_2025', 'Job Bank/ESDC Wages',
-        'https://open.canada.ca/data/en/dataset/adad580f-76b0-4502-bd05-20c125de9116',
-        DATE '2026-09-14', NULL);
-
-COMMIT;
-
--- Conferência: as chaves substitutas foram geradas pelas sequences.
-SELECT sk_provincia, cd_dguid, nm_provincia FROM dim_provincia;
-SELECT sk_fonte, cd_fonte, dt_extracao FROM dim_fonte;
-
--- Carga de um fato com PK composta (sem sequence e sem chave substituta):
--- as FKs que definem o grão identificam a linha.
-INSERT INTO fato_salario (
-    sk_provincia, sk_ocupacao, sk_tempo_salario, sk_disponibilidade_salario, sk_fonte,
-    vl_salario_minimo, vl_salario_mediano, vl_salario_maximo)
-VALUES (
-    (SELECT sk_provincia FROM dim_provincia WHERE cd_dguid = '2021A000235'),
-    (SELECT sk_ocupacao FROM dim_ocupacao WHERE cd_noc = 'NOC_21232'),
-    (SELECT sk_tempo_salario FROM dim_tempo_salario WHERE cd_periodo_referencia = '2023-2024'),
-    (SELECT sk_disponibilidade_salario FROM dim_disponibilidade_salario WHERE cd_disponibilidade = 'PROVINCIAL_PUBLICADO'),
-    (SELECT sk_fonte FROM dim_fonte WHERE cd_fonte = 'JOB_BANK_2025'),
-    30.29, 48.08, 77.40);
-
-COMMIT;
+-- A carga é feita pelo ETL (etl/JOB_CARGA_DW.kjb), não por INSERTs de exemplo.
+-- As sequences SEQ_DIM_* são consumidas pelos gatilhos BEFORE INSERT (TRG_DIM_*)
+-- quando a carga não informa a chave substituta.
