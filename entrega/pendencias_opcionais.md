@@ -27,7 +27,7 @@
 
 ### 4. Criar arquivo PGQL executável
 - [x] `entrega/grafos/consultas_grafos.pgql` criado com `CREATE PROPERTY GRAPH` e as 10 consultas Q01′–Q10′ — feito.
-- [ ] Validar sintaxe em um Oracle com opção de grafo habilitada (pendente de ambiente).
+- [x] Bloqueio documentado em `entrega/grafos/PGQL.md`: o Oracle XE 21c não inclui Graph Server/Property Graph; a validação executável exige Oracle 23ai ou Graph Server. A execução equivalente foi feita no Neo4j (`neo4j_execucao.txt`).
 
 ### 5. Gerar mais visualizações de grafos
 - [x] Q04′ (conjunção de perfis), Q08′ (comunidades), Q09′ (hub) e Q10′ refinada — imagens geradas em `entrega/grafos/grafo_q04_perfis.png`, `grafo_q08_comunidades.png`, `grafo_q09_hub.png` e `grafo_q10_ausencia_salarial.png`.

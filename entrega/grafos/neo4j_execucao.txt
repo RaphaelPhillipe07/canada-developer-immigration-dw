@@ -1,0 +1,70 @@
+provincia, provincia_similar, mediana
+"Alberta", "Saskatchewan", 48.08
+"Alberta", "Ontario", 48.08
+"New Brunswick", "Quebec", 45.67
+"Ontario", "Saskatchewan", 48.08
+"Ontario", "Alberta", 48.08
+"Quebec", "New Brunswick", 45.67
+"Saskatchewan", "Alberta", 48.07
+"Saskatchewan", "Ontario", 48.07
+provincia, chegadas_2011_2021
+"Ontario", 12070
+"British Columbia", 6065
+"Quebec", 5285
+"Alberta", 1985
+"Manitoba", 1495
+"Nova Scotia", 305
+"Saskatchewan", 220
+"New Brunswick", 205
+"Prince Edward Island", 60
+"Newfoundland and Labrador", 50
+provincia, provincia_similar, inacessibilidade
+"Alberta", "Manitoba", 34.0
+"Manitoba", "Saskatchewan", 33.5
+"Manitoba", "Alberta", 33.5
+"Quebec", "Yukon", 25.2
+"Saskatchewan", "Manitoba", 33.1
+"Yukon", "Quebec", 24.9
+provincia, salario_mediano, brasileiros
+"British Columbia", 52.4, 8765
+"Ontario", 48.08, 23120
+"Alberta", 48.08, 3800
+"Quebec", 45.67, 9700
+provincia, chegadas, salario
+"Ontario", 12070, 48.08
+"British Columbia", 6065, 52.4
+"Quebec", 5285, 45.67
+"Alberta", 1985, 48.08
+"Saskatchewan", 220, 48.07
+"New Brunswick", 205, 45.67
+provincia, salario, inacessibilidade
+"Quebec", 45.67, 25.2
+"New Brunswick", 45.67, 28.0
+"Saskatchewan", 48.07, 33.1
+provincia, brasileiros, inacessibilidade
+"Ontario", 23120, 38.4
+"British Columbia", 8765, 37.8
+"Alberta", 3800, 34.0
+"Manitoba", 1810, 33.5
+grupo, provincias, quantidade
+"BAIXA", ["Prince Edward Island", "Newfoundland and Labrador", "New Brunswick", "Saskatchewan", "Nova Scotia"], 5
+"ALTA", ["Manitoba", "Alberta", "British Columbia", "Quebec", "Ontario"], 5
+provincia, grau, tipos
+"Ontario", 5, 5
+"Alberta", 5, 5
+"Quebec", 5, 5
+"Saskatchewan", 5, 5
+"New Brunswick", 5, 5
+"Manitoba", 5, 5
+"British Columbia", 4, 4
+"Newfoundland and Labrador", 4, 4
+"Nova Scotia", 4, 4
+"Prince Edward Island", 3, 3
+"Yukon", 2, 2
+"Northwest Territories", 2, 2
+"Nunavut", 2, 2
+provincia, brasileiros, inacessibilidade
+"Prince Edward Island", 85, 30.2
+"Northwest Territories", 10, 15.6
+"Nunavut", 10, 5.2
+"Yukon", 0, 24.9
