@@ -1,0 +1,132 @@
+-- =====================================================================
+-- ENTREGA 4 — GRAFOS (Oracle PGQL)
+-- Equivalência do modelo e das consultas Cypher para o Oracle Database.
+-- Ambiente de referência: Oracle com a opção de grafo (PGQL) habilitada.
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- CRIAÇÃO DO GRAFO DE PROPRIEDADES (mapeado às tabelas do DW_CANADA)
+-- ---------------------------------------------------------------------
+CREATE PROPERTY GRAPH dw_canada_graph
+  VERTEX TABLES (
+    dim_provincia
+      KEY (sk_provincia)
+      LABEL Province
+      PROPERTIES (sk_provincia, nm_provincia AS name, sg_provincia_jobbank AS code),
+    dim_ocupacao
+      KEY (sk_ocupacao)
+      LABEL Occupation
+      PROPERTIES (cd_noc AS noc, nm_ocupacao_en AS name),
+    dim_periodo_imigracao
+      KEY (sk_periodo_imigracao)
+      LABEL Period
+      PROPERTIES (cd_periodo_imigracao AS code, ds_periodo_imigracao AS label)
+  )
+  EDGE TABLES (
+    fato_salario
+      KEY (sk_provincia, sk_ocupacao, sk_tempo_salario)
+      SOURCE KEY (sk_provincia) REFERENCES dim_provincia
+      DESTINATION KEY (sk_ocupacao) REFERENCES dim_ocupacao
+      LABEL HAS_WAGE
+      PROPERTIES (vl_salario_mediano AS median, vl_salario_minimo AS low, vl_salario_maximo AS high)
+  );
+
+-- Observação: as arestas HAS_COMMUNITY, ARRIVED_IN, HAS_HOUSING e SIMILAR_TO
+-- são modeladas no grafo Neo4j. No Oracle PGQL, elas podem ser criadas como
+-- EDGE TABLES derivadas de fato_imigracao/fato_habitacao ou de uma view.
+
+-- ---------------------------------------------------------------------
+-- Q1' — Províncias com a mesma faixa salarial (similaridade)
+-- ---------------------------------------------------------------------
+SELECT a.name AS provincia, b.name AS provincia_similar, wa.median
+FROM MATCH (a:Province)-[wa:HAS_WAGE]->(:Occupation),
+     MATCH (b:Province)-[wb:HAS_WAGE]->(:Occupation)
+WHERE a <> b AND abs(wa.median - wb.median) <= 0.01
+ORDER BY a.name;
+
+-- ---------------------------------------------------------------------
+-- Q2' — Caminho Brasil → período → província (maior volume)
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia, r.count AS chegadas_2011_2021
+FROM MATCH (c:Country {name:'Brazil'})<-[r:ARRIVED_IN]-(p:Province)
+WHERE r.period = '2011-2021'
+ORDER BY r.count DESC;
+
+-- ---------------------------------------------------------------------
+-- Q3' — Províncias com acessibilidade habitacional semelhante
+-- ---------------------------------------------------------------------
+SELECT a.name AS provincia, b.name AS provincia_similar, ha.value AS inacessibilidade
+FROM MATCH (a:Province)-[ha:HAS_HOUSING]->(:HousingIndicator),
+     MATCH (b:Province)-[hb:HAS_HOUSING]->(:HousingIndicator)
+WHERE a <> b
+  AND ha.tenure = 'RENTER'
+  AND ha.indicator = 'Percent of households in unaffordable housing'
+  AND abs(ha.value - hb.value) <= 0.5
+ORDER BY a.name;
+
+-- ---------------------------------------------------------------------
+-- Q4' — Salário alto + comunidade numerosa no mesmo nó
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia, w.median AS salario_mediano, cm.count AS brasileiros
+FROM MATCH (p:Province)-[w:HAS_WAGE]->(:Occupation),
+     MATCH (p:Province)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+WHERE w.median >= 45.67 AND cm.count >= 1122.5
+ORDER BY w.median DESC, cm.count DESC;
+
+-- ---------------------------------------------------------------------
+-- Q5' — Chegada recente → província de salário alto
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia, r.count AS chegadas, w.median AS salario
+FROM MATCH (c:Country {name:'Brazil'})<-[r:ARRIVED_IN]-(p:Province)-[w:HAS_WAGE]->(:Occupation)
+WHERE r.period = '2011-2021' AND w.median >= 45.67
+ORDER BY r.count DESC;
+
+-- ---------------------------------------------------------------------
+-- Q6' — Salário alto + moradia acessível no mesmo nó
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia, w.median AS salario, h.value AS inacessibilidade
+FROM MATCH (p:Province)-[w:HAS_WAGE]->(:Occupation),
+     MATCH (p:Province)-[h:HAS_HOUSING]->(:HousingIndicator)
+WHERE h.tenure = 'RENTER'
+  AND h.indicator = 'Percent of households in unaffordable housing'
+  AND w.median >= 45.67 AND h.value <= 33.30
+ORDER BY h.value;
+
+-- ---------------------------------------------------------------------
+-- Q7' — Comunidade numerosa + moradia inacessível no mesmo nó
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia, cm.count AS brasileiros, h.value AS inacessibilidade
+FROM MATCH (p:Province)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'}),
+     MATCH (p:Province)-[h:HAS_HOUSING]->(:HousingIndicator)
+WHERE h.tenure = 'RENTER'
+  AND h.indicator = 'Percent of households in unaffordable housing'
+  AND cm.count >= 1122.5 AND h.value >= 33.30
+ORDER BY cm.count DESC;
+
+-- ---------------------------------------------------------------------
+-- Q8' — Comunidades por presença brasileira
+-- ---------------------------------------------------------------------
+SELECT CASE WHEN cm.count >= 1122.5 THEN 'ALTA' ELSE 'BAIXA' END AS grupo,
+       LISTAGG(p.name, ', ') AS provincias,
+       COUNT(*) AS quantidade
+FROM MATCH (p:Province)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+GROUP BY CASE WHEN cm.count >= 1122.5 THEN 'ALTA' ELSE 'BAIXA' END
+ORDER BY grupo DESC;
+
+-- ---------------------------------------------------------------------
+-- Q9' — Hub central (nó com mais arestas de perfil)
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia, COUNT(r) AS grau
+FROM MATCH (p:Province)-[r]->()
+GROUP BY p.name
+ORDER BY grau DESC;
+
+-- ---------------------------------------------------------------------
+-- Q10' — Ausência da aresta HAS_WAGE
+-- ---------------------------------------------------------------------
+SELECT p.name AS provincia
+FROM MATCH (p:Province)
+WHERE NOT EXISTS (
+  SELECT * FROM MATCH (p)-[:HAS_WAGE]->(:Occupation)
+)
+ORDER BY p.name;

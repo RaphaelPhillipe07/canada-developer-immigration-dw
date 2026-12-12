@@ -86,11 +86,11 @@ As 10 consultas foram executadas com sucesso:
 
 | Item | Situação |
 |---|---|
-| `docs/dw_canada.pdf` | 81 páginas, com Seção 10 e Apêndice A de evidências |
+| `docs/dw_canada.pdf` | 83 páginas, com Seção 10 e Apêndice A de evidências |
 | `docs/dw_canada.docx` | Atualizado, compatível com Google Docs, com Seção 10 e Apêndice A |
 | `docs/guia_entrega_dw_canada.docx` | Removido |
 | `docs/slides/` | Deck atual com 14 seções; deck antigo removido |
-| `docs/index.html` | Links para PDF, slides e dashboard; 81 páginas / 14 slides |
+| `docs/index.html` | Links para PDF, slides e dashboard; 83 páginas / 14 slides |
 | `docs/consultas-analiticas.html` | Fonte dos resultados atualizada para Q01–Q10 no Oracle |
 | `evidence/consultas/Resultados_Consultas_Analiticas.xlsx` | Texto de origem atualizado para Oracle |
 | `evidence/oracle/` | DDL, carga, recarga, consultas e exports CSV |
@@ -183,7 +183,7 @@ O deck atual foi movido para `docs/slides/`. O `raw/` caiu de ~4,8 GB para **18 
 - [x] Recarga estável
 - [x] Q01–Q10 executadas no Oracle
 - [x] CSVs `q01`…`q10` exportados
-- [x] Apêndice A no PDF (81 páginas)
+- [x] Apêndice A no PDF (83 páginas)
 - [x] DOCX atualizado com Seção 10 e Apêndice A
 - [x] Guia antigo removido
 - [x] Deck atual em `docs/slides/`

@@ -53,7 +53,7 @@ São duas fontes institucionais: Statistics Canada fornece os datasets de imigra
 ├── planning/
 │   └── project_plan.html           # plano das 4 entregas
 ├── docs/
-│   ├── dw_canada.pdf               # trabalho escrito final (81 páginas, Apêndice A)
+│   ├── dw_canada.pdf               # trabalho escrito final (83 páginas, Apêndice A)
 │   ├── dw_canada.docx              # fonte editável (Google Docs), com Seção 10 e Apêndice A
 │   ├── slides/                     # apresentação HTML atual (14 seções)
 │   ├── consultas-analiticas.html   # dashboard das consultas
@@ -103,7 +103,7 @@ cd docs && python -m http.server 8765
 
 > `docs/dw_canada.docx` é a fonte editável compatível com Google Docs, já com a Seção 10
 > (consultas) e o Apêndice A (evidências Oracle). `docs/dw_canada.pdf` é a versão final
-> publicada, com 81 páginas.
+> publicada, com 83 páginas.
 >
 > O gerador antigo de DOCX foi removido para não sobrescrever a versão atual, que já
 > contém a Seção 10 e o Apêndice A.
@@ -119,14 +119,14 @@ cd docs && python -m http.server 8765
 
 - `evidence/oracle/` — DDL, carga completa, recarga, consultas Q01–Q10, exports CSV, prints e logs.
 - `evidence/consultas/Resultados_Consultas_Analiticas.xlsx` — planilha de apresentação.
-- `docs/dw_canada.pdf` — 81 páginas, incluindo o Apêndice A com prints das consultas.
+- `docs/dw_canada.pdf` — 83 páginas, incluindo o Apêndice A com prints das consultas.
 - `sql/consultas_analiticas_oracle.sql` — as 10 consultas analíticas.
 - `sql/verificacao_oracle.sql` — contagens e checagem de duplicatas.
 
 ## Observações de pendências (para o professor)
 
 - A execução no Oracle está comprovada: schema `DW_CANADA` no PDB `XEPDB1`, `JOB_CARGA_DW.kjb` completo com 17 `result=[true]`, 0 erros, fatos 13/130/468 e 0 duplicatas.
-- As consultas Q01–Q10 foram executadas no Oracle; os prints estão no **Apêndice A** do PDF (`docs/dw_canada.pdf`, 81 páginas) e em `evidence/oracle/screenshots/`.
+- As consultas Q01–Q10 foram executadas no Oracle; os prints estão no **Apêndice A** do PDF (`docs/dw_canada.pdf`, 83 páginas) e em `evidence/oracle/screenshots/`.
 - O DOCX `docs/dw_canada.docx` é a fonte editável compatível com Google Docs, com a Seção 10 e o Apêndice A.
 - O dashboard e a planilha mantêm dados estáticos, mas os valores foram conferidos contra os exports Oracle (`q01.csv`…`q10.csv`); a origem já está declarada como Oracle.
 - Ainda falta apenas o **commit/push** da branch `segunda-entrega-correcao`. O sumário do PDF/DOCX deve ser atualizado no Google Docs.

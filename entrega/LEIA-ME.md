@@ -12,17 +12,19 @@ Pacote final do projeto (TABD/IFAL), reunindo as quatro entregas: desenho, ETL, 
 | Pasta/arquivo | Conteúdo |
 |---|---|
 | `index.html` | **Site interativo / apresentação** com as quatro entregas |
-| `dw_canada.pdf` | Trabalho escrito final, **81 páginas**, com a Seção 10 e o Apêndice A (evidências Oracle com prints) |
+| `dw_canada.pdf` | Trabalho escrito final, **83 páginas**, com a Seção 10 e o Apêndice A (evidências Oracle com prints) |
 | `dw_canada.docx` | Fonte editável, compatível com Google Docs, com a Seção 10 e o Apêndice A |
 | `slides/` | Apresentação HTML atual (14 seções) |
+| `slides-grafos/` | Apresentação HTML específica da Entrega 4 (grafos) |
 | `dashboard/consultas-analiticas.html` | Dashboard interativo das 10 consultas |
-| `grafos/` | Modelo Arrows.app, Cypher/PGQL, result sets, imagens e justificativa |
+| `grafos/` | Modelo Arrows.app, Cypher/PGQL, result sets, imagens, comparação visual e justificativa |
 | `etl/` | Planos Pentaho (`.kjb`/`.ktr`), `README` e `INSTRUCOES.txt` |
 | `sql/` | `script_oracle.sql`, `consultas_analiticas_oracle.sql` e `verificacao_oracle.sql` |
 | `evidencias/` | Pasta unificada de evidências (Oracle + planilha) |
 | `docs/` e `planning/` | Documentação e plano de entregas para o site ser autocontido |
 | `README.md` | Observações de pendências para o professor |
 | `pendencias.md` | Registro do que foi feito e do que ainda falta |
+| `pendencias_opcionais.md` | Melhorias opcionais para completar a Entrega 4 |
 
 ---
 

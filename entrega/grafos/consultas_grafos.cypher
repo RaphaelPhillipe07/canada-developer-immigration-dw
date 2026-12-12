@@ -51,6 +51,50 @@ MERGE (bc)-[:ARRIVED_IN {period: '2011-2021', count: 6065}]->(c);
 MERGE (qc)-[:ARRIVED_IN {period: '2011-2021', count: 5285}]->(c);
 MERGE (ab)-[:ARRIVED_IN {period: '2011-2021', count: 1985}]->(c);
 MERGE (mb)-[:ARRIVED_IN {period: '2011-2021', count: 1495}]->(c);
+MERGE (ns)-[:ARRIVED_IN {period: '2011-2021', count: 305}]->(c);
+MERGE (sk)-[:ARRIVED_IN {period: '2011-2021', count: 220}]->(c);
+MERGE (nb)-[:ARRIVED_IN {period: '2011-2021', count: 205}]->(c);
+MERGE (pei)-[:ARRIVED_IN {period: '2011-2021', count: 60}]->(c);
+MERGE (nl)-[:ARRIVED_IN {period: '2011-2021', count: 50}]->(c);
+
+// Período concentra chegadas (CONCENTRATES)
+MERGE (pr2011)-[:CONCENTRATES {count: 12070}]->(on);
+MERGE (pr2011)-[:CONCENTRATES {count: 6065}]->(bc);
+MERGE (pr2011)-[:CONCENTRATES {count: 5285}]->(qc);
+MERGE (pr2011)-[:CONCENTRATES {count: 1985}]->(ab);
+MERGE (pr2011)-[:CONCENTRATES {count: 1495}]->(mb);
+
+// Indicador habitacional (inquilinos em moradia inacessível, Censo 2021)
+MERGE (h: HousingIndicator {code:'PCT_UNAFFORDABLE', label:'Percent of households in unaffordable housing'});
+MERGE (on)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 38.4}]->(h);
+MERGE (bc)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 37.8}]->(h);
+MERGE (ns)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 34.7}]->(h);
+MERGE (ab)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 34.0}]->(h);
+MERGE (mb)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 33.5}]->(h);
+MERGE (sk)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 33.1}]->(h);
+MERGE (nl)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 32.5}]->(h);
+MERGE (pei)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 30.2}]->(h);
+MERGE (nb)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 28.0}]->(h);
+MERGE (qc)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 25.2}]->(h);
+MERGE (yk)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 24.9}]->(h);
+MERGE (nwt)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 15.6}]->(h);
+MERGE (nu)-[:HAS_HOUSING {tenure:'RENTER', indicator:'Percent of households in unaffordable housing', value: 5.2}]->(h);
+
+// Fontes (SOURCED_FROM)
+MERGE (s_job: Source {code:'JOB_BANK_2025', name:'Job Bank/ESDC Wages'});
+MERGE (s_imm: Source {code:'STATCAN_0307', name:'Statistics Canada 98-10-0307-01'});
+MERGE (s_hous: Source {code:'STATCAN_0258', name:'Statistics Canada 98-10-0258-01'});
+MERGE (s_job)-[:SOURCED_FROM]->(o);
+MERGE (s_imm)-[:SOURCED_FROM]->(c);
+MERGE (s_hous)-[:SOURCED_FROM]->(h);
+
+// Similaridade (SIMILAR_TO) — pares com mesma faixa salarial ou habitacional
+MERGE (ab)-[:SIMILAR_TO {metric:'salary'}]->(on);
+MERGE (on)-[:SIMILAR_TO {metric:'salary'}]->(ab);
+MERGE (nb)-[:SIMILAR_TO {metric:'salary'}]->(qc);
+MERGE (qc)-[:SIMILAR_TO {metric:'salary'}]->(nb);
+MERGE (mb)-[:SIMILAR_TO {metric:'housing'}]->(sk);
+MERGE (sk)-[:SIMILAR_TO {metric:'housing'}]->(mb);
 
 // ---------------------------------------------------------------------
 // Q1' — Províncias com a mesma faixa salarial (similaridade)

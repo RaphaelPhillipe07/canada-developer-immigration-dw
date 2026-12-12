@@ -39,7 +39,7 @@ evidence/
 
 ## Observações
 
-- O PDF final `docs/dw_canada.pdf` tem **81 páginas** e inclui o Apêndice A com os prints.
+- O PDF final `docs/dw_canada.pdf` tem **83 páginas** e inclui o Apêndice A com os prints.
 - O DOCX `docs/dw_canada.docx` é a fonte editável compatível com Google Docs.
 - O ZIP e a extração gigante de imigração foram removidos para enxugar o workspace; o SHA-256 está em `oracle/98100307.sha256`.
 - A senha do banco não está versionada.

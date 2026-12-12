@@ -41,13 +41,16 @@ O site é autocontido no pacote `/entrega` (links relativos para `docs/`, `plann
 ## O que falta
 
 - **Commit/push** da branch `entrega-grafos`.
-- Opcional: executar as consultas Cypher em um Neo4j real e substituir os result sets por capturas da ferramenta.
-- Opcional: executar o modelo em Oracle PGQL, caso o ambiente tenha a opção de grafo habilitada.
+- Opcional: executar as consultas Cypher em um Neo4j real e substituir os result sets por capturas da ferramenta (guia em `entrega/grafos/NEO4J.md`).
+- Opcional: executar o modelo em Oracle PGQL, caso o ambiente tenha a opção de grafo habilitada (`entrega/grafos/consultas_grafos.pgql`).
+- Opcional: fazer o merge na `main` para publicar o site no GitHub Pages.
+
+As pendências opcionais estão detalhadas e acompanhadas em `docs/pendencias_opcionais_entrega4.md` (cópia em `entrega/pendencias_opcionais.md`).
 
 ## Arquivos do pacote
 
 - `entrega/index.html` — site/apresentação.
 - `entrega/grafos/` — modelo, queries, resultados e imagens.
 - `entrega/LEIA-ME.md` — índice do pacote.
-- `entrega/dw_canada.pdf` e `entrega/dw_canada.docx` — trabalho escrito (81 páginas, com Apêndice A).
+- `entrega/dw_canada.pdf` e `entrega/dw_canada.docx` — trabalho escrito (83 páginas, com Apêndice A).
 - `entrega/slides/`, `entrega/dashboard/`, `entrega/etl/`, `entrega/sql/`, `entrega/evidencias/`.
