@@ -1,0 +1,20 @@
+{
+  "name": "Modelo de grafo — DW Canadá (Entrega 4)",
+  "nodes": [
+    { "id": "p", "caption": "Province", "style": { "color": "#112f42" } },
+    { "id": "o", "caption": "Occupation\nNOC 21232", "style": { "color": "#006c62" } },
+    { "id": "c", "caption": "Country\nBrazil", "style": { "color": "#8a3ffc" } },
+    { "id": "pr", "caption": "Period\n2011-2021", "style": { "color": "#e0a800" } },
+    { "id": "h", "caption": "HousingIndicator", "style": { "color": "#c62828" } },
+    { "id": "s", "caption": "Source", "style": { "color": "#607d8b" } }
+  ],
+  "edges": [
+    { "id": "e1", "from": "p", "to": "o", "caption": "HAS_WAGE", "style": { "arrow": true } },
+    { "id": "e2", "from": "p", "to": "c", "caption": "HAS_COMMUNITY", "style": { "arrow": true } },
+    { "id": "e3", "from": "p", "to": "c", "caption": "ARRIVED_IN", "style": { "arrow": true } },
+    { "id": "e4", "from": "p", "to": "h", "caption": "HAS_HOUSING", "style": { "arrow": true } },
+    { "id": "e5", "from": "pr", "to": "p", "caption": "CONCENTRATES", "style": { "arrow": true } },
+    { "id": "e6", "from": "p", "to": "p", "caption": "SIMILAR_TO", "style": { "arrow": true, "loop": true } },
+    { "id": "e7", "from": "s", "to": "p", "caption": "SOURCED_FROM", "style": { "arrow": true } }
+  ]
+}

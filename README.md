@@ -63,7 +63,17 @@ São duas fontes institucionais: Statistics Canada fornece os datasets de imigra
 │   ├── dicionario_dw.md
 │   ├── etl_planos.md
 │   ├── pendencias_entrega3_oracle.md
+│   ├── pendencias_entrega4_grafos.md
 │   └── figuras/
+├── entrega/
+│   ├── index.html                  # site interativo / apresentação das 4 entregas
+│   ├── LEIA-ME.md                  # índice do pacote
+│   ├── pendencias.md               # status da Entrega 4
+│   ├── dw_canada.pdf / dw_canada.docx
+│   ├── grafos/                     # modelo Arrows.app, Cypher/PGQL, result sets e imagens
+│   ├── slides/ · dashboard/ · docs/ · planning/
+│   ├── etl/ · sql/ · evidencias/
+│   └── README.md
 ├── sql/
 │   ├── script_oracle.sql           # DDL do DW
 │   ├── consultas_analiticas_oracle.sql  # Q01–Q10
@@ -103,7 +113,7 @@ cd docs && python -m http.server 8765
 - **Entrega 1 — projeto e desenho:** concluída (slides, trabalho escrito, dicionários, EDA, modelo Star Schema e script SQL Oracle).
 - **Entrega 2 — ETL:** concluída; execução Oracle registrada em `evidence/oracle/` (ver `docs/pendencias_entrega3_oracle.md`).
 - **Entrega 3 — dashboards:** painéis e consultas prontos; evidências Oracle em `evidence/oracle/` (ver `docs/pendencias_entrega3_oracle.md`).
-- **Entrega 4 — grafos:** pendente (Arrows.app + Cypher/PGQL + comparação com dashboards).
+- **Entrega 4 — grafos:** concluída — modelo Arrows.app, consultas Cypher/PGQL, result sets e comparação com dashboards em `entrega/grafos/`; site interativo consolidado em `entrega/index.html` (ver `docs/pendencias_entrega4_grafos.md`).
 
 ## Evidências Oracle
 
@@ -121,7 +131,7 @@ cd docs && python -m http.server 8765
 - O dashboard e a planilha mantêm dados estáticos, mas os valores foram conferidos contra os exports Oracle (`q01.csv`…`q10.csv`); a origem já está declarada como Oracle.
 - Ainda falta apenas o **commit/push** da branch `segunda-entrega-correcao`. O sumário do PDF/DOCX deve ser atualizado no Google Docs.
 - O vídeo antigo (`PRIMEIRA NOTA`) não é usado como prova desta entrega: ele mostra outro job, outra conexão e outro schema.
-- Registro completo: `docs/pendencias_entrega3_oracle.md`. Pacote final: `entrega/`.
+- Registro completo: `docs/pendencias_entrega3_oracle.md` (Oracle) e `docs/pendencias_entrega4_grafos.md` (grafos). Pacote final: `entrega/` (site `entrega/index.html`).
 
 ## Fontes preservadas sem modificação
 
