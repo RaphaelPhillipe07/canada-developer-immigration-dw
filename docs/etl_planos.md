@@ -1,9 +1,8 @@
 # Documentação dos Planos ETL — DW_CANADA (Entrega 2)
 
 Documentação dos planos de carga do Data Warehouse `DW_CANADA` implementados no **Pentaho
-Data Integration (PDI/Spoon)**. Os arquivos (`etl/*.ktr`, `etl/JOB_CARGA_DW.kjb`) são
-gerados por `tools/apoio_nao_avaliado/gerar_etl_pdi.py`; as orientações de execução estão
-em `etl/README.md`.
+Data Integration (PDI/Spoon)**. Os arquivos (`etl/*.ktr`, `etl/JOB_CARGA_DW.kjb`) foram
+convertidos para o formato do PDI 9.4 e as orientações de execução estão em `etl/README.md`.
 
 ## 1. Visão geral do pipeline
 
@@ -24,14 +23,14 @@ raw (CSV bruto) ──► staging (stg_*) ──► dimensões (dim_*) ──►
 ## 2. Conexão e variáveis
 
 Todos os planos usam a conexão nomeada **`DW_CANADA`** (Oracle, Native). Parâmetros por
-variável (`~/.kettle/kettle.properties`): `DW_HOST`, `DW_PORT`, `DW_SID`, `DW_USER`;
-a senha é informada no Spoon (não fica gravada nos arquivos).
+variável (`~/.kettle/kettle.properties`): `DW_HOST`, `DW_PORT`, `DW_USER`; o campo
+**database** está fixo em `/XEPDB1` nos arquivos (service name do PDB). A senha é
+informada no Spoon (não fica gravada nos arquivos).
 
 | Variável | Significado |
 |---|---|
 | `DW_HOST` | Host do Oracle |
 | `DW_PORT` | Porta do listener |
-| `DW_SID` | SID / service name |
 | `DW_USER` | Owner do schema (`DW_CANADA`) |
 | `RAW_DIR` | Diretório com os CSVs brutos (padrão `raw`) |
 | `IMIGRACAO_CSV` | Caminho do CSV extraído do ZIP de imigração |
@@ -169,5 +168,5 @@ exigem as dimensões carregadas).
 |---|---|
 | `etl/README.md` | Pré-requisitos, conexão, execução (Spoon e Kitchen), agendamento |
 | `docs/roteiro_video_cargas.md` | Roteiro do vídeo (Parte 1): tabelas vazias, logs, contagens, sem duplicatas, recarga |
-| `tools/apoio_nao_avaliado/gerar_etl_pdi.py` | Gerador reproduzível dos `.ktr`/`.kjb` |
+| `etl/*.ktr`, `etl/JOB_CARGA_DW.kjb` | Planos convertidos para o PDI 9.4 |
 | `sql/script_oracle.sql` | DDL do DW (tablespaces, staging, dimensões, fatos, gatilhos de SK) |

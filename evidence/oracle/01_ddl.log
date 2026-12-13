@@ -1,0 +1,169 @@
+antigo   2:     DATAFILE '&DW_DATAFILE' SIZE 200M
+novo   2:     DATAFILE 'C:\app\User\product\21c\oradata\XE\XEPDB1\ts_dw_dados01.dbf' SIZE 200M
+
+Tablespace criado.
+
+antigo   2:     DATAFILE '&DW_INDEXFILE' SIZE 100M
+novo   2:     DATAFILE 'C:\app\User\product\21c\oradata\XE\XEPDB1\ts_dw_indices01.dbf' SIZE 100M
+
+Tablespace criado.
+
+
+Usuário criado.
+
+
+Concessão bem-sucedida.
+
+
+Concessão bem-sucedida.
+
+
+Concessão bem-sucedida.
+
+
+Concessão bem-sucedida.
+
+
+Concessão bem-sucedida.
+
+
+Sessão alterada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Sequência criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Tabela criada.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Índice criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+
+
+Gatilho criado.
+

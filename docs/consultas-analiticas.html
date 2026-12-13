@@ -84,7 +84,7 @@ const value = (n,key) => n === null ? 'N/D' : fmt(n, key==='salary'?2:['housing'
 let selected = 'BC';
 let page = 0;
 const missingLabel = r => r.id==='PE' ? 'Apenas regional' : 'Indisponível';
-const source = 'Statistics Canada, Censo 2021 (tabelas 98-10-0307-01 e 98-10-0258-01) · Job Bank, NOC 21232 (2023–2024)';
+const source = 'Statistics Canada, Censo 2021 (tabelas 98-10-0307-01 e 98-10-0258-01) · Job Bank, NOC 21232 (2023–2024) · Resultados das consultas Q01–Q10 no Oracle DW_CANADA (ver sql/consultas_analiticas_oracle.sql)';
 function mapColor(r,key,range) {
   if (key==='coverage') return r.salary !== null ? '#007b70' : r.id==='PE' ? '#e4ab62' : '#d4dde2';
   if(r[key] === null) return '#d4dde2';

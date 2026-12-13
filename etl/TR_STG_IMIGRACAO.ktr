@@ -68,7 +68,7 @@
     <server>${DW_HOST}</server>
     <type>ORACLE</type>
     <access>Native</access>
-    <database>${DW_SID}</database>
+    <database>/XEPDB1</database>
     <port>${DW_PORT}</port>
     <username>${DW_USER}</username>
     <password>Encrypted </password>

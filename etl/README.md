@@ -1,8 +1,10 @@
 # Execução dos planos de carga (ETL) — DW_CANADA
 
 Este diretório contém os planos ETL do **Pentaho Data Integration (PDI/Spoon)** que
-carregam o Data Warehouse `DW_CANADA` (Oracle) a partir dos CSVs brutos. Os arquivos são
-gerados por `tools/apoio_nao_avaliado/gerar_etl_pdi.py`.
+carregam o Data Warehouse `DW_CANADA` (Oracle) a partir dos CSVs brutos. Os arquivos foram
+gerados originalmente por um script de apoio e depois **convertidos manualmente para o
+formato do PDI 9.4** (`<hops>`, `InsertUpdate`/`DBLookup` no formato novo). O gerador antigo
+foi removido para não sobrescrever os arquivos corrigidos.
 
 ## Arquivos
 
@@ -32,8 +34,9 @@ os parâmetros por variáveis:
 |---|---|---|
 | `DW_HOST` | Host do Oracle | `localhost` |
 | `DW_PORT` | Porta do listener | `1521` |
-| `DW_SID` | SID ou service name | `ORCL` |
 | `DW_USER` | Usuário (owner do schema) | `DW_CANADA` |
+
+> O campo **database** da conexão está configurado como `/XEPDB1` diretamente nos arquivos `.ktr`/`.kjb` (service name do PDB). Se o seu ambiente usar outro service name, ajuste esse campo nos arquivos. A variável `DW_SID` não é usada na conexão atual.
 
 Defina-as em `~/.kettle/kettle.properties` (ou no `kettle.properties` da instalação do
 PDI):
@@ -41,7 +44,6 @@ PDI):
 ```properties
 DW_HOST=localhost
 DW_PORT=1521
-DW_SID=ORCL
 DW_USER=DW_CANADA
 ```
 

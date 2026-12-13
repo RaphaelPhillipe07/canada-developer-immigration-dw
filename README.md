@@ -52,55 +52,62 @@ São duas fontes institucionais: Statistics Canada fornece os datasets de imigra
 ```
 ├── planning/
 │   └── project_plan.html           # plano das 4 entregas
-├── presentation/                   # slides HTML (Entrega 1 · 13 slides · tema Canadá)
-│   ├── index.html
-│   ├── css/theme.css
-│   ├── js/engine.js, intro.js
-│   └── images/                     # gráficos usados nos slides
 ├── docs/
-│   ├── dw_canada.docx              # trabalho escrito (padrão IFAL)
+│   ├── dw_canada.pdf               # trabalho escrito final (81 páginas, Apêndice A)
+│   ├── dw_canada.docx              # fonte editável (Google Docs), com Seção 10 e Apêndice A
+│   ├── slides/                     # apresentação HTML atual (14 seções)
+│   ├── consultas-analiticas.html   # dashboard das consultas
 │   ├── dicionario_oltp.md
 │   ├── eda_oltp.md
 │   ├── modelo_dimensional.md
 │   ├── dicionario_dw.md
-│   └── figuras/                    # cópias avulsas dos gráficos
+│   ├── etl_planos.md
+│   └── figuras/
 ├── sql/
-│   └── script_oracle.sql           # tablespaces, sequences, staging, dimensões, fatos e índices
+│   ├── script_oracle.sql           # DDL do DW
+│   ├── consultas_analiticas_oracle.sql  # Q01–Q10
+│   └── verificacao_oracle.sql      # contagens e duplicatas
+├── etl/                            # planos PDI/Spoon e instruções
+├── evidence/
+│   ├── oracle/                     # DDL, carga, recarga, consultas, prints e exports
+│   ├── consultas/                  # planilha de resultados
+│   └── README.md
 ├── tools/apoio_nao_avaliado/       # scripts de reprodução, fora da avaliação
-│   ├── eda_oltp.py                 # análise exploratória
-│   ├── gerar_diagrama_modelo.py    # gera o diagrama do DW
-│   └── gerar_docx.py               # gera o trabalho escrito DOCX
-├── raw/                            # brutos versionados (não inclui o ZIP de imigração)
+├── raw/                            # brutos versionados (ZIP de imigração fora do Git)
 ├── filtered/                       # extrações e filtros
-├── resumo_do_projeto.txt           # resumo da meta e bases
-└── canada_provinces_brazil_software_developer_wages.csv  # junção staging
+├── resumo_do_projeto.txt
+└── canada_provinces_brazil_software_developer_wages.csv
 ```
 
 ## Como executar
 
 ```bash
-# Scripts de apoio não avaliáveis
+# Scripts de apoio não avaliáveis (EDA)
 python tools/apoio_nao_avaliado/eda_oltp.py
 
-# Gerar o trabalho escrito: DOCX -> PDF -> cópia servida pelo GitHub Pages
-python tools/apoio_nao_avaliado/gerar_docx.py
-soffice --headless --convert-to pdf --outdir output/pdf docs/dw_canada.docx
-cp output/pdf/dw_canada.pdf docs/dw_canada.pdf
-
-# Abrir a página inicial (PDF + slides) localmente
+# Abrir a página inicial (PDF + slides + dashboard) localmente
 cd docs && python -m http.server 8765
 # acesse http://127.0.0.1:8765/
 ```
 
-> `docs/dw_canada.pdf` é a cópia publicada pelo GitHub Pages; `output/pdf/dw_canada.pdf`
-> é a saída da conversão. Regerar um sem copiar para o outro deixa a página desatualizada.
+> `docs/dw_canada.docx` é a fonte editável compatível com Google Docs, já com a Seção 10
+> (consultas) e o Apêndice A (evidências Oracle). `docs/dw_canada.pdf` é a versão final
+> publicada, com 81 páginas.
 
 ## Status das entregas
 
 - **Entrega 1 — projeto e desenho:** concluída (slides, trabalho escrito, dicionários, EDA, modelo Star Schema e script SQL Oracle).
-- **Entrega 2 — ETL:** pendente (vídeo das cargas + documentação dos plans PDI e instruções de execução).
-- **Entrega 3 — dashboards:** pendente (slides + painéis respondendo às 10 perguntas).
+- **Entrega 2 — ETL:** concluída; execução Oracle registrada em `evidence/oracle/` (ver `docs/pendencias_entrega3_oracle.md`).
+- **Entrega 3 — dashboards:** painéis e consultas prontos; evidências Oracle em `evidence/oracle/` (ver `docs/pendencias_entrega3_oracle.md`).
 - **Entrega 4 — grafos:** pendente (Arrows.app + Cypher/PGQL + comparação com dashboards).
+
+## Evidências Oracle
+
+- `evidence/oracle/` — DDL, carga completa, recarga, consultas Q01–Q10, exports CSV, prints e logs.
+- `evidence/consultas/Resultados_Consultas_Analiticas.xlsx` — planilha de apresentação.
+- `docs/dw_canada.pdf` — 81 páginas, incluindo o Apêndice A com prints das consultas.
+- `sql/consultas_analiticas_oracle.sql` — as 10 consultas analíticas.
+- `sql/verificacao_oracle.sql` — contagens e checagem de duplicatas.
 
 ## Fontes preservadas sem modificação
 

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparação visual — Dashboard × Grafo</title>
+<style>
+:root{--ink:#142a3a;--muted:#5a6b7a;--line:#d6e1e6;--bg:#eef2f4;--card:#fff;--green:#006c62;--purple:#6a3fb5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding:24px}
+h1{font-size:1.6rem;letter-spacing:-.02em;margin-bottom:6px}
+p.sub{color:var(--muted);margin-bottom:18px;max-width:900px}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px}
+.pair h2{font-size:1.1rem;margin-bottom:4px}
+.pair .verdict{color:var(--purple);font-weight:700;font-size:.9rem;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.col{background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:10px}
+.col h3{font-size:.85rem;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Comparação visual — Dashboard × Grafo</h1>
+<p class="sub">Para as perguntas em que o grafo é mais adequado, o dashboard (esquerda) e o grafo (direita) respondem à mesma pergunta de formas complementares. As capturas do dashboard são do Oracle; os grafos são capturas do Neo4j Browser.</p>
+
+<div class="pair">
+  <h2>Q04 — Salário alto + comunidade numerosa</h2>
+  <div class="verdict">Veredito: grafo (conjunção de duas arestas no mesmo nó).</div>
+  <div class="cols">
+    <div class="col"><h3>Dashboard (Oracle)</h3><img src="../../evidence/oracle/screenshots/q04.png" alt="Dashboard Q04"></div>
+    <div class="col"><h3>Grafo</h3><img src="./grafo_q04_perfis.png" alt="Grafo Q04"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <h2>Q06 — Salário alto + moradia acessível</h2>
+  <div class="verdict">Veredito: grafo (conjunção de perfis no mesmo nó).</div>
+  <div class="cols">
+    <div class="col"><h3>Dashboard (Oracle)</h3><img src="../../evidence/oracle/screenshots/q06.png" alt="Dashboard Q06"></div>
+    <div class="col"><h3>Grafo</h3><img src="./grafo_q06_perfis.png" alt="Grafo Q06"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <h2>Q07 — Comunidade numerosa + moradia inacessível</h2>
+  <div class="verdict">Veredito: grafo (conjunção de perfis no mesmo nó).</div>
+  <div class="cols">
+    <div class="col"><h3>Dashboard (Oracle)</h3><img src="../../evidence/oracle/screenshots/q07.png" alt="Dashboard Q07"></div>
+    <div class="col"><h3>Grafo</h3><img src="./grafo_q07_perfis.png" alt="Grafo Q07"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <h2>Q08 — Comunidades por presença brasileira</h2>
+  <div class="verdict">Veredito: grafo (agrupamento/comunidades).</div>
+  <div class="cols">
+    <div class="col"><h3>Dashboard (Oracle)</h3><img src="../../evidence/oracle/screenshots/q08.png" alt="Dashboard Q08"></div>
+    <div class="col"><h3>Grafo</h3><img src="./grafo_q08_comunidades.png" alt="Grafo Q08"></div>
+  </div>
+</div>
+
+<div class="pair">
+  <h2>Q10 — Jurisdições sem salário provincial</h2>
+  <div class="verdict">Veredito: grafo (ausência da aresta HAS_WAGE).</div>
+  <div class="cols">
+    <div class="col"><h3>Dashboard (Oracle)</h3><img src="../../evidence/oracle/screenshots/q10.png" alt="Dashboard Q10"></div>
+    <div class="col"><h3>Grafo</h3><img src="./grafo_q10_ausencia_salarial.png" alt="Grafo Q10"></div>
+  </div>
+</div>
+</body>
+</html>

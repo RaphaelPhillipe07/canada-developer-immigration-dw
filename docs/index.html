@@ -1,107 +1,283 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Data Warehouse de Oportunidades para Desenvolvedores Imigrantes no Canadá · IFAL</title>
-  <meta name="description" content="Entrega 1 do projeto de Data Warehouse — Tópicos Avançados em Banco de Dados, IFAL. Trabalho escrito em PDF e apresentação em slides.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      color-scheme:light;
-      --feather:#c92832; --whale:#112c4e; --eel:#132036; --jeans:#27466c;
-      --wolf:#59687a; --hare:#8a96a5; --swan:#d9dfe6; --polar:#f5f6f7; --snow:#fff;
-    }
-    *{ box-sizing:border-box; margin:0; padding:0; }
-    body{
-      min-height:100vh; background:var(--polar); color:var(--eel);
-      font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-      display:flex; align-items:center; justify-content:center;
-      padding:40px 16px calc(40px + env(safe-area-inset-bottom,0px));
-    }
-    main{ width:100%; max-width:760px; }
-
-    /* ---------- cabeçalho ---------- */
-    header{ text-align:center; margin-bottom:34px; }
-    .leaf{ font-size:46px; line-height:1; }
-    .eyebrow{
-      display:inline-block; margin:14px 0 10px; padding:5px 12px; border-radius:999px;
-      background:rgba(201,40,50,.1); color:var(--feather);
-      font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:11px;
-      letter-spacing:.12em; text-transform:uppercase;
-    }
-    h1{ font-size:24px; line-height:1.25; letter-spacing:-.02em; color:var(--whale); }
-    header p{ margin-top:10px; font-size:14px; line-height:1.55; color:var(--wolf); }
-
-    /* ---------- opções ---------- */
-    .options{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
-    @media (max-width:600px){ .options{ grid-template-columns:1fr; } }
-
-    .card{
-      display:flex; flex-direction:column; gap:10px;
-      background:var(--snow); text-decoration:none; color:inherit;
-      border:2px solid var(--swan); border-bottom-width:5px; border-radius:16px;
-      padding:24px 22px 22px;
-      transition:transform .1s ease, border-color .14s ease, box-shadow .14s ease;
-    }
-    .card:hover{ border-color:var(--feather); box-shadow:0 10px 26px rgba(17,44,78,.09); }
-    .card:active{ transform:translateY(3px); border-bottom-width:2px; margin-bottom:3px; }
-    .card:focus-visible{ outline:3px solid var(--jeans); outline-offset:3px; }
-
-    .icon{ font-size:30px; line-height:1; }
-    .kind{
-      font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:11px;
-      letter-spacing:.11em; text-transform:uppercase; color:var(--hare);
-    }
-    .card h2{ font-size:18px; letter-spacing:-.01em; color:var(--whale); }
-    .card p{ font-size:13.5px; line-height:1.55; color:var(--wolf); flex:1; }
-    .meta{
-      display:flex; align-items:center; gap:7px; margin-top:4px;
-      font-family:'DM Mono',ui-monospace,Menlo,monospace; font-size:11.5px; color:var(--hare);
-    }
-    .go{ margin-top:6px; font-weight:800; font-size:13px; letter-spacing:.06em; color:var(--feather); text-transform:uppercase; }
-
-    footer{ margin-top:30px; text-align:center; font-size:12.5px; line-height:1.7; color:var(--hare); }
-    footer a{ color:var(--jeans); text-decoration:none; border-bottom:1px solid var(--swan); }
-    footer a:hover{ border-bottom-color:var(--jeans); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DW Canadá — evolução do projeto (4 entregas)</title>
+<meta name="description" content="Data Warehouse de Oportunidades para Desenvolvedores Imigrantes no Canadá — apresentação interativa e evolução do projeto pelas quatro entregas.">
+<style>
+:root{
+  --ink:#142a3a; --muted:#5a6b7a; --line:#d6e1e6; --page:#f4f6f7; --card:#ffffff;
+  --green:#006c62; --red:#aa392b; --navy:#112f42; --gold:#c99a2e; --purple:#6a3fb5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--page);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#112f42,#173f59);color:#fff;padding:36px max(5vw,20px) 26px}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:#a9c6d4}
+header h1{font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.02em;margin:8px 0 6px}
+header p{max-width:900px;color:#cfe2ec;font-size:1rem}
+header .team{color:#9fbccb;font-size:.85rem;margin-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(5vw,20px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{font:inherit;border:1px solid #aabcc5;background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:.85rem}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1180px;margin:0 auto;padding:26px max(4vw,18px) 70px}
+section{display:none}
+section.active{display:block}
+section h2{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px;color:var(--navy)}
+section>p{color:var(--muted);max-width:900px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(17,47,66,.05)}
+.card h3{font-size:1.02rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.88rem}
+.card a{display:inline-block;margin-top:10px;color:var(--green);font-weight:700;text-decoration:none;font-size:.88rem}
+.card a:hover{text-decoration:underline}
+.badge{display:inline-block;background:#eaf2f4;color:var(--navy);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:700;margin-bottom:8px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.timeline .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;border-top:4px solid var(--green)}
+.timeline .step:nth-child(1){border-top-color:var(--navy)}
+.timeline .step:nth-child(2){border-top-color:var(--gold)}
+.timeline .step:nth-child(3){border-top-color:var(--green)}
+.timeline .step:nth-child(4){border-top-color:var(--purple)}
+.timeline h4{font-size:.95rem;margin-bottom:4px}
+.timeline p{font-size:.82rem;color:var(--muted)}
+.metrics{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:150px}
+.metric b{display:block;font-size:1.5rem;color:var(--green)}
+.metric span{color:var(--muted);font-size:.82rem}
+.verdict{border-left:4px solid var(--purple);background:#f7f3fb;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.verdict b{color:var(--purple)}
+img.illustration{max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.86rem;background:var(--card)}
+th,td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef3f5;color:var(--navy)}
+pre{background:#11293f;color:#e5f0fa;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.45;margin:10px 0}
+code{background:#edf2f6;color:#123b60;padding:1px 6px;border-radius:4px;font-size:.85em}
+.slidenav{display:flex;gap:8px;margin:14px 0;align-items:center;flex-wrap:wrap}
+.slidenav button{font:inherit;font-weight:700;border:1px solid #aabcc5;background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+.slidenav button:hover{border-color:var(--purple);color:var(--purple)}
+.slidenav .pos{color:var(--muted);font-size:.85rem}
+.gslide{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.gslide.active{display:block}
+.gslide .eyebrow{color:var(--purple);font-weight:800;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.gslide h3{font-size:1.2rem;margin:6px 0 8px;color:var(--navy)}
+.gslide p{color:var(--muted);font-size:.92rem}
+.gslide img{max-width:100%;max-height:420px;display:block;margin:12px auto;border:1px solid var(--line);border-radius:12px}
+@media(max-width:760px){.timeline{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);font-size:.84rem;padding:20px;border-top:1px solid var(--line);background:#fff}
+footer a{color:var(--green)}
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="leaf" aria-hidden="true">🍁</div>
-      <span class="eyebrow">Entrega 1 · 2026.1</span>
-      <h1>Data Warehouse de Oportunidades para Desenvolvedores Imigrantes no Canadá</h1>
-      <p>Tópicos Avançados em Banco de Dados · Sistemas de Informação · IFAL Maceió<br>
-         Eliezir Moreira Peixoto Neto e Raphael Phillipe da Silva Silverio</p>
-    </header>
+<header>
+  <div class="kicker">IFAL · Tópicos Avançados em Banco de Dados</div>
+  <h1>Data Warehouse de Oportunidades para Desenvolvedores Imigrantes no Canadá</h1>
+  <p>Apresentação interativa e evolução do projeto pelas quatro entregas — desenho, ETL, dashboards e grafos — com scripts, processos, fundamentações e evidências em um único lugar.</p>
+  <div class="team">Eliezir Moreira Peixoto Neto e Raphael Phillipe da Silva Silverio · 2026</div>
+</header>
 
-    <div class="options">
-      <a class="card" href="dw_canada.pdf">
-        <div class="icon" aria-hidden="true">📄</div>
-        <span class="kind">Trabalho escrito</span>
-        <h2>Documento em PDF</h2>
-        <p>Escopo, dicionário de dados das bases de origem e do DW, análise exploratória, modelo dimensional e o script Oracle completo no anexo.</p>
-        <div class="meta"><span>37 páginas</span><span aria-hidden="true">·</span><span>PDF</span></div>
-        <span class="go">Abrir o PDF →</span>
-      </a>
+<nav>
+  <button class="active" data-sec="visao">Visão geral</button>
+  <button data-sec="e1">Entrega 1 · Desenho</button>
+  <button data-sec="e2">Entrega 2 · ETL</button>
+  <button data-sec="e3">Entrega 3 · Dashboards</button>
+  <button data-sec="e4">Entrega 4 · Grafos</button>
+  <button data-sec="processo">Processo</button>
+  <button data-sec="evidencias">Evidências</button>
+</nav>
 
-      <a class="card" href="presentation/">
-        <div class="icon" aria-hidden="true">🖥️</div>
-        <span class="kind">Apresentação</span>
-        <h2>Slides interativos</h2>
-        <p>Deck usado na defesa da entrega: objetivo, meta SMART, bases de dados, análise exploratória, as 10 perguntas e o Star Schema.</p>
-        <div class="meta"><span>9 slides</span><span aria-hidden="true">·</span><span>Navegue com ← →</span></div>
-        <span class="go">Abrir os slides →</span>
-      </a>
+<main>
+  <section id="visao" class="active">
+    <h2>Visão geral do projeto</h2>
+    <p>Duas fontes institucionais (Statistics Canada e Job Bank/ESDC) foram integradas em um Data Warehouse Oracle para comparar, nas 13 províncias e territórios canadenses, a remuneração de desenvolvedores de software (NOC 21232), a comunidade imigrante brasileira e a acessibilidade habitacional.</p>
+    <div class="metrics">
+      <div class="metric"><b>10</b><span>perguntas analíticas</span></div>
+      <div class="metric"><b>16</b><span>tabelas no Oracle</span></div>
+      <div class="metric"><b>13/130/468</b><span>fatos salário/imigração/habitação</span></div>
+      <div class="metric"><b>0</b><span>erros ORA- na carga</span></div>
+    </div>
+    <div class="timeline">
+      <div class="step"><h4>Entrega 1</h4><p>Projeto, meta SMART, dicionários, EDA e modelo dimensional.</p></div>
+      <div class="step"><h4>Entrega 2</h4><p>ETL no Pentaho (PDI) e demonstração das cargas.</p></div>
+      <div class="step"><h4>Entrega 3</h4><p>Dashboards e consultas Q01–Q10 executadas no Oracle.</p></div>
+      <div class="step"><h4>Entrega 4</h4><p>Grafos, perguntas relacionais e comparação com dashboards.</p></div>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="badge">Documento</span><h3>Trabalho escrito final</h3><p>83 páginas, com a Seção 11 e os apêndices A (Oracle) e B (grafos).</p><a href="./dw_canada.pdf">Abrir PDF →</a></div>
+      <div class="card"><span class="badge">Apresentação</span><h3>Deck de slides</h3><p>Deck de defesa com 14 seções.</p><a href="./slides/">Abrir slides →</a></div>
+      <div class="card"><span class="badge">Painéis</span><h3>Dashboard das 10 consultas</h3><p>Mapa, gráficos e tabelas por província.</p><a href="./consultas-analiticas.html">Abrir dashboard →</a></div>
+      <div class="card"><span class="badge">Grafos</span><h3>Entrega 4</h3><p>Modelo, Cypher/PGQL, result sets e comparação.</p><a href="#e4" data-jump="e4">Ver grafos →</a></div>
+    </div>
+  </section>
+
+  <section id="e1">
+    <h2>Entrega 1 — Projeto e desenho</h2>
+    <p>Definição do problema, meta SMART única, dicionário das fontes, análise exploratória, impacto das transformações e modelo dimensional (constelação de fatos).</p>
+    <div class="grid">
+      <div class="card"><h3>Trabalho escrito</h3><p>Documento final com a Seção 11 e os apêndices A/B.</p><a href="./dw_canada.pdf">Abrir PDF →</a></div>
+      <div class="card"><h3>Slides</h3><p>Apresentação HTML com 14 seções.</p><a href="./slides/">Abrir slides →</a></div>
+      <div class="card"><h3>Dicionário OLTP</h3><p>Documentação das fontes de origem.</p><a href="./dicionario_oltp.md">Ver →</a></div>
+      <div class="card"><h3>EDA</h3><p>Análise exploratória das bases.</p><a href="./eda_oltp.md">Ver →</a></div>
+      <div class="card"><h3>Modelo dimensional</h3><p>Constelação de fatos e dimensões conformadas.</p><a href="./modelo_dimensional.md">Ver →</a></div>
+      <div class="card"><h3>Script DDL Oracle</h3><p>Tablespaces, tabelas, constraints e gatilhos.</p><a href="../sql/script_oracle.sql">Ver SQL →</a></div>
+    </div>
+  </section>
+
+  <section id="e2">
+    <h2>Entrega 2 — ETL e evidências de execução</h2>
+    <p>Carga raw → staging → dimensões → fatos com Pentaho Data Integration (PDI 9.4), job idempotente e demonstração de execução.</p>
+    <div class="grid">
+      <div class="card"><h3>Job de carga</h3><p>JOB_CARGA_DW.kjb com 16 transformations.</p><a href="../etl/JOB_CARGA_DW.kjb">Ver .kjb →</a></div>
+      <div class="card"><h3>Guia do ETL</h3><p>Pré-requisitos, conexão e execução.</p><a href="../etl/README.md">Ver →</a></div>
+      <div class="card"><h3>Instruções</h3><p>Passo a passo da carga no Oracle.</p><a href="../etl/INSTRUCOES.txt">Ver →</a></div>
+      <div class="card"><h3>Log da carga completa</h3><p>17 entradas com result=[true], 0 erros.</p><a href="../evidence/oracle/03_pdi_carga_1.log">Ver log →</a></div>
+      <div class="card"><h3>Planos ETL</h3><p>Documentação das transformations.</p><a href="./etl_planos.md">Ver →</a></div>
+    </div>
+  </section>
+
+  <section id="e3">
+    <h2>Entrega 3 — Dashboards e consultas</h2>
+    <p>As 10 perguntas respondidas por consultas executadas no Oracle, apresentadas em dashboard e planilha, com evidências.</p>
+    <div class="grid">
+      <div class="card"><h3>Dashboard</h3><p>Dashboard interativo das 10 consultas.</p><a href="./consultas-analiticas.html">Abrir →</a></div>
+      <div class="card"><h3>Consultas Q01–Q10</h3><p>Script SQL executado no Oracle.</p><a href="../sql/consultas_analiticas_oracle.sql">Ver SQL →</a></div>
+      <div class="card"><h3>Planilha</h3><p>Resultados_Consultas_Analiticas.xlsx.</p><a href="../evidence/consultas/Resultados_Consultas_Analiticas.xlsx">Baixar →</a></div>
+      <div class="card"><h3>Prints</h3><p>Capturas dos resultados Oracle.</p><a href="../evidence/oracle/screenshots/">Ver pasta →</a></div>
+      <div class="card"><h3>Contagens e duplicatas</h3><p>Verificação das 16 tabelas.</p><a href="../sql/verificacao_oracle.sql">Ver SQL →</a></div>
+    </div>
+  </section>
+
+  <section id="e4">
+    <h2>Entrega 4 — Grafos</h2>
+    <p>Modelo de grafo de propriedades, perguntas adaptadas para relações e ausência de relações, comandos Cypher/PGQL e comparação com os dashboards.</p>
+    <div class="verdict"><b>Diferencial:</b> as perguntas atuais são, em sua maioria, de ranking/agregação — mais adequadas a dashboards. Por isso, propusemos perguntas <b>semelhantes</b> que exploram o que o grafo faz melhor: relações, caminhos, similaridade e ausência de aresta.</div>
+    <div class="grid">
+      <div class="card"><h3>Justificativa</h3><p>Tabela de adequação e perguntas alternativas.</p><a href="./grafos/justificativa_grafos.md">Ver →</a></div>
+      <div class="card"><h3>Modelo Arrows.app</h3><p>Nós e relações do grafo (JSON).</p><a href="./grafos/modelo_grafo_arrows.json">Ver →</a></div>
+      <div class="card"><h3>Comandos Cypher</h3><p>10 consultas de resposta.</p><a href="./grafos/consultas_grafos.cypher">Ver →</a></div>
+      <div class="card"><h3>Equivalência PGQL</h3><p>CREATE PROPERTY GRAPH + Q01′–Q10′.</p><a href="./grafos/consultas_grafos.pgql">Ver →</a></div>
+      <div class="card"><h3>Result sets</h3><p>Comparação dashboard×grafo e resultados.</p><a href="./grafos/resultados_grafos.md">Ver →</a></div>
+      <div class="card"><h3>Execução no Neo4j</h3><p>Result sets reais de Q01′–Q10′.</p><a href="./grafos/neo4j_execucao.txt">Ver →</a></div>
+      <div class="card"><h3>Comparação visual</h3><p>Dashboard × grafo lado a lado (Q04, Q06, Q07, Q08 e Q10).</p><a href="./grafos/comparacao_visual.html">Abrir →</a></div>
+      <div class="card"><h3>Guia Neo4j</h3><p>Como executar as consultas em um Neo4j real.</p><a href="./grafos/NEO4J.md">Ver →</a></div>
     </div>
 
-    <footer>
-      Fontes: Statistics Canada (Censo 2021) e Job Bank/ESDC (NOC 21232).<br>
-      <a href="https://github.com/RaphaelPhillipe07/canada-developer-immigration-dw">Repositório no GitHub</a>
-    </footer>
-  </main>
+    <h2 style="margin-top:26px">Apresentação de grafos</h2>
+    <p>Navegue pelos destaques da Entrega 4 — a tabela de adequação e as perguntas adaptadas:</p>
+    <div class="slidenav">
+      <button id="gprev">← Anterior</button>
+      <span class="pos" id="gpos"></span>
+      <button id="gnext">Próximo →</button>
+    </div>
+    <div class="gslide active">
+      <span class="eyebrow">Lendo o projeto como um grafo</span>
+      <h3>Por que adaptar as perguntas?</h3>
+      <p>As 10 perguntas atuais são, em sua maioria, de ranking e agregação — melhores em dashboards. Para cada pergunta original, propomos uma <b>pergunta semelhante</b> que explora o que o grafo faz melhor: relações, caminhos, similaridade, comunidades e ausência de aresta.</p>
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Modelo de propriedades (Arrows.app)</span>
+      <h3>Nós e arestas</h3>
+      <img src="./grafos/modelo_grafo_arrows.png" alt="Modelo de grafo">
+      <p>Nós: Province, Occupation, Country, Period, HousingIndicator e Source. Arestas: HAS_WAGE, HAS_COMMUNITY, ARRIVED_IN, HAS_HOUSING, CONCENTRATES, SIMILAR_TO e SOURCED_FROM.</p>
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Adequação por pergunta</span>
+      <h3>Dashboard × grafo</h3>
+      <table>
+        <tr><th>Pergunta</th><th>Grafo adequado?</th><th>Nova pergunta</th></tr>
+        <tr><td>1 Maiores salários</td><td>Não</td><td>Mesma faixa salarial</td></tr>
+        <tr><td>2 Brasileiros</td><td>Parcial</td><td>Caminho Brasil→período→província</td></tr>
+        <tr><td>3 Moradia cara</td><td>Não</td><td>Acessibilidade semelhante</td></tr>
+        <tr><td>4 Salário+comunidade</td><td>Sim</td><td>Duas arestas no mesmo nó</td></tr>
+        <tr><td>5 Chegadas×salário</td><td>Parcial</td><td>Caminho chegada→salário alto</td></tr>
+        <tr><td>6 Salário+moradia</td><td>Sim</td><td>Conjunção de perfis</td></tr>
+        <tr><td>7 Comunidade+moradia</td><td>Sim</td><td>Conjunção de perfis</td></tr>
+        <tr><td>8 Top vs bottom</td><td>Parcial</td><td>Agrupamento/comunidades</td></tr>
+        <tr><td>9 Melhor equilíbrio</td><td>Não</td><td>Hub central</td></tr>
+        <tr><td>10 Sem salário</td><td>Sim</td><td>Ausência de HAS_WAGE</td></tr>
+      </table>
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Q04′ — salário alto + comunidade numerosa</span>
+      <h3>BC, Ontario, Alberta e Quebec</h3>
+      <img src="./grafos/grafo_q04_perfis.png" alt="Q04">
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Q08′ — comunidades por presença</span>
+      <h3>ALTA × BAIXA</h3>
+      <img src="./grafos/grafo_q08_comunidades.png" alt="Q08">
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Q09′ — hub central</span>
+      <h3>Ontario, BC, Quebec e Alberta (3 tipos de aresta)</h3>
+      <img src="./grafos/grafo_q09_hub.png" alt="Q09">
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Q10′ — ausência de HAS_WAGE</span>
+      <h3>PEI, Yukon, NWT e Nunavut</h3>
+      <img src="./grafos/grafo_q10_ausencia_salarial.png" alt="Q10">
+      <p>Essa é a pergunta que melhor mostra o diferencial do grafo: “não possui a aresta” é natural em Cypher/PGQL.</p>
+    </div>
+    <div class="gslide">
+      <span class="eyebrow">Conclusão</span>
+      <h3>Dashboard × grafo</h3>
+      <div class="verdict"><b>Dashboard vence</b> em ranking e agregação (1, 3 e 9). <b>Grafo vence</b> em relação, conjunção e ausência (4, 6, 7, 8 e 10).</div>
+      <p>Comandos: <code>grafos/consultas_grafos.cypher</code> (Neo4j) e <code>grafos/consultas_grafos.pgql</code> (Oracle). Result sets e comparação em <code>grafos/resultados_grafos.md</code>.</p>
+    </div>
+  </section>
+
+  <section id="processo">
+    <h2>Processo e fundamentação</h2>
+    <p>Como o projeto evoluiu: extração das fontes, modelagem, ETL idempotente, consultas Oracle, dashboards e, por fim, a leitura relacional via grafos.</p>
+    <div class="grid">
+      <div class="card"><h3>Fontes</h3><p>Statistics Canada (Censo 2021) e Job Bank/ESDC (NOC 21232).</p><a href="../README.md">Ver README →</a></div>
+      <div class="card"><h3>Plano das entregas</h3><p>Escopo e objetivos de cada etapa.</p><a href="../planning/project_plan.html">Ver →</a></div>
+      <div class="card"><h3>Dicionário do DW</h3><p>Tabelas, chaves e métricas do modelo.</p><a href="./dicionario_dw.md">Ver →</a></div>
+      <div class="card"><h3>Roteiro das cargas</h3><p>Demonstração das cargas (Entrega 2).</p><a href="./roteiro_video_cargas.md">Ver →</a></div>
+      <div class="card"><h3>Status e pendências</h3><p>O que foi feito e o que falta.</p><a href="./pendencias.md">Ver →</a></div>
+    </div>
+  </section>
+
+  <section id="evidencias">
+    <h2>Evidências</h2>
+    <p>Logs, contagens, consultas, exports CSV e prints das execuções Oracle.</p>
+    <div class="grid">
+      <div class="card"><h3>DDL</h3><p>01_ddl.log — criação do schema, 0 erros.</p><a href="../evidence/oracle/01_ddl.log">Ver →</a></div>
+      <div class="card"><h3>Carga completa</h3><p>03_pdi_carga_1.log — 17 result=[true].</p><a href="../evidence/oracle/03_pdi_carga_1.log">Ver →</a></div>
+      <div class="card"><h3>Recarga</h3><p>05_pdi_carga_2.log — contagens estáveis.</p><a href="../evidence/oracle/05_pdi_carga_2.log">Ver →</a></div>
+      <div class="card"><h3>Consultas</h3><p>08_consultas_q01_q10.log — 0 erros.</p><a href="../evidence/oracle/08_consultas_q01_q10.log">Ver →</a></div>
+      <div class="card"><h3>Exports CSV</h3><p>q01.csv … q10.csv.</p><a href="../evidence/oracle/">Ver pasta →</a></div>
+      <div class="card"><h3>Resumo</h3><p>Evidências e estrutura da pasta.</p><a href="../evidence/README.md">Ver →</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Data Warehouse de Oportunidades para Desenvolvedores Imigrantes no Canadá · IFAL · 2026<br>
+  <a href="../README.md">Repositório</a> · <a href="./pendencias.md">Status e pendências</a>
+</footer>
+
+<script>
+const buttons=document.querySelectorAll('nav button');
+const sections=document.querySelectorAll('main section');
+function show(id){
+  sections.forEach(s=>s.classList.toggle('active', s.id===id));
+  buttons.forEach(b=>b.classList.toggle('active', b.dataset.sec===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.sec)));
+document.querySelectorAll('[data-jump]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.jump);});
+});
+
+// mini-deck de grafos
+const gslides=document.querySelectorAll('.gslide');
+let gcur=0;
+function gshow(n){gcur=(n+gslides.length)%gslides.length;gslides.forEach((s,i)=>s.classList.toggle('active',i===gcur));document.getElementById('gpos').textContent=(gcur+1)+' / '+gslides.length;}
+document.getElementById('gprev').onclick=()=>gshow(gcur-1);
+document.getElementById('gnext').onclick=()=>gshow(gcur+1);
+document.getElementById('gpos').textContent='1 / '+gslides.length;
+</script>
 </body>
 </html>

@@ -1,3 +1,9 @@
 .DS_Store
+__pycache__/
+*.pyc
+.kettle/
+kettle.properties
 raw/98100307-eng.zip
+raw/98100307_extracted/
 filtered/*.log
+logs/
