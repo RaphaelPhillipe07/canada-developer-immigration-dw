@@ -158,7 +158,7 @@ Melhorias **opcionais** — nada bloqueia a entrega atual.
 ### Prioridade alta
 
 1. **Reexportar o PDF** a partir do DOCX atualizado no Google Docs para o sumário ficar sincronizado (o PDF atual já tem 83 páginas com Apêndice B).
-2. **Validar o modelo no Arrows.app** — importar `docs/grafos/modelo_grafo_arrows.json` e salvar um screenshot (validação visual pendente).
+2. **Validar o modelo no Arrows.app** — importar `docs/grafos/modelo_grafo_arrows.json` e salvar um screenshot.
 3. **Executar as consultas em um Neo4j real** — já **feito** nesta branch: `docs/grafos/neo4j_execucao.txt` (guia em `docs/grafos/NEO4J.md`).
 
 ### Prioridade média

@@ -82,4 +82,4 @@ WHERE w.median >= 45.67 AND cm.count >= 1122.5
 ORDER BY w.median DESC;
 ```
 
-> Como o ambiente de execução disponível é o Oracle 21c XE, que exige a opção de grafo para PGQL, entregamos os comandos **Cypher (Neo4j)** como executáveis de referência e os comandos **PGQL** como mapeamento para Oracle. Os result sets estão em `resultados_grafos.md`.
+> O Oracle 21c XE não inclui a opção de grafo (Graph Server/Property Graph), então entregamos os comandos **Cypher (Neo4j)** como executáveis de referência e os comandos **PGQL** como mapeamento para Oracle. Os result sets estão em `resultados_grafos.md`.

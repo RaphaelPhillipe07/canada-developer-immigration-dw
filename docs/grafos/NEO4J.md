@@ -1,6 +1,6 @@
 # Execução das consultas de grafo no Neo4j
 
-> As consultas da Entrega 4 estão em `consultas_grafos.cypher`. Este guia orienta como executá-las em um Neo4j real para substituir os result sets derivados por evidência de execução.
+> As consultas da Entrega 4 estão em `consultas_grafos.cypher` e foram executadas no **Neo4j 5.20** (saída completa em `neo4j_execucao.txt`). Este guia documenta como reproduzir a execução.
 
 ## Pré-requisitos
 
@@ -45,5 +45,3 @@ ORDER BY cm.count DESC;
 - Salvar as capturas em `docs/grafos/screenshots/`.
 - Atualizar `resultados_grafos.md` com os valores reais retornados.
 - Marcar o item 3 em `docs/pendencias.md` como concluído.
-
-> O ambiente desta máquina não possui Docker nem Neo4j instalado; por isso a execução ficou preparada mas pendente de um ambiente Neo4j.

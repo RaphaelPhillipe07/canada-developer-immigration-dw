@@ -17,7 +17,7 @@
 
 ## 2. Result sets das perguntas alternativas (grafos)
 
-Os valores abaixo são os result sets esperados para os comandos Cypher de `consultas_grafos.cypher`, derivados das mesmas fontes oficiais usadas nos dashboards.
+Os valores abaixo são os result sets dos comandos Cypher de `consultas_grafos.cypher`, executados no **Neo4j 5.20** (saída completa em `neo4j_execucao.txt`).
 
 ### Q1′ — Mesma faixa salarial
 
