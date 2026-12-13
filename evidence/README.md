@@ -37,9 +37,3 @@ evidence/
 - `oracle/screenshots/q01.png`…`q10.png`: prints dos resultados Oracle usados no Apêndice A do PDF.
 - `consultas/Resultados_Consultas_Analiticas.xlsx`: planilha de apresentação, com origem Oracle declarada.
 
-## Observações
-
-- O PDF final `docs/dw_canada.pdf` tem **83 páginas** e inclui o Apêndice A com os prints.
-- O DOCX `docs/dw_canada.docx` é a fonte editável compatível com Google Docs.
-- O ZIP e a extração gigante de imigração foram removidos para enxugar o workspace; o SHA-256 está em `oracle/98100307.sha256`.
-- A senha do banco não está versionada.
