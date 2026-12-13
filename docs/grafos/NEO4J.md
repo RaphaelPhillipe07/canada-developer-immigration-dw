@@ -40,8 +40,4 @@ RETURN p.name AS provincia, cm.count AS brasileiros
 ORDER BY cm.count DESC;
 ```
 
-## Depois de executar
 
-- Salvar as capturas em `docs/grafos/screenshots/`.
-- Atualizar `resultados_grafos.md` com os valores reais retornados.
-- Marcar o item 3 em `docs/pendencias.md` como concluído.
