@@ -50,7 +50,7 @@ Relações:
 - `(:Province)-[:HAS_HOUSING {tenure, indicator, value}]->(:HousingIndicator)`
 - `(:Province)-[:SIMILAR_TO {metric}]->(:Province)` (similaridade por faixa)
 
-O modelo está em `modelo_grafo_arrows.json` (formato Arrows.app) e na imagem `modelo_grafo_arrows.png`. Os comandos de resposta estão em `consultas_grafos.cypher` (Neo4j/Cypher) e a equivalência Oracle PGQL está documentada na seção final deste arquivo.
+O modelo está em `modelo_grafo_arrows.json` (formato Arrows.app); a captura do grafo completo no Neo4j Browser está em `modelo_grafo_arrows.png`. Os comandos de resposta estão em `consultas_grafos.cypher` (Neo4j/Cypher).
 
 ## 5. Equivalência em Oracle PGQL
 
