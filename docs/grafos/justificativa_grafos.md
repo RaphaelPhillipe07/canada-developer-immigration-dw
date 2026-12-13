@@ -50,8 +50,6 @@ Relações:
 - `(:Province)-[:HAS_HOUSING {tenure, indicator, value}]->(:HousingIndicator)`
 - `(:Province)-[:SIMILAR_TO {metric}]->(:Province)` (similaridade por faixa)
 
-O modelo está em `modelo_grafo_arrows.json` (formato Arrows.app); a captura do grafo completo no Neo4j Browser está em `modelo_grafo_arrows.png`. Os comandos de resposta estão em `consultas_grafos.cypher` (Neo4j/Cypher).
-
 ## 5. Equivalência em Oracle PGQL
 
 O mesmo modelo pode ser carregado no Oracle Database como um grafo de propriedades PGQL, mantendo o escopo Oracle da disciplina:
@@ -82,4 +80,3 @@ WHERE w.median >= 45.67 AND cm.count >= 1122.5
 ORDER BY w.median DESC;
 ```
 
-> O Oracle 21c XE não inclui a opção de grafo (Graph Server/Property Graph), então entregamos os comandos **Cypher (Neo4j)** como executáveis de referência e os comandos **PGQL** como mapeamento para Oracle. Os result sets estão em `resultados_grafos.md`.
