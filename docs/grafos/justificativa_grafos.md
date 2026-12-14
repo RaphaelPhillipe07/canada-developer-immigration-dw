@@ -15,10 +15,10 @@ Por isso, para esta entrega, mantemos as 10 respostas dos dashboards (Entrega 3)
 | # | Pergunta original (dashboard) | Grafo é a melhor abordagem? | Pergunta alternativa (grafo) |
 |---|---|---|---|
 | 1 | Quais províncias pagam os maiores salários medianos? | Não — ranking agregado; tabela/barras são melhores | Quais províncias **compartilham a mesma faixa salarial** e, portanto, pertencem ao mesmo grupo de remuneração? |
-| 2 | Onde estão os brasileiros e quando chegaram? | Parcialmente — a distribuição é clara em mapa; o grafo ajuda a ver a **cadeia origem→período→destino** | Quais são os **caminhos** Brasil → período de chegada → província com maior volume de imigrantes? |
+| 2 | Onde estão os brasileiros e quando chegaram? | Parcialmente — a distribuição é clara em mapa; o grafo ajuda a ver a **cadeia período→destino→origem** | Quais são os **caminhos** período 2011–2021 (residência permanente) → província → Brasil com maior volume de imigrantes? |
 | 3 | Onde mais inquilinos comprometem 30%+ da renda? | Não — ranking; mapa é melhor | Quais províncias estão **ligadas por indicadores habitacionais semelhantes** (mesma faixa de acessibilidade)? |
 | 4 | Quais províncias combinam salário alto e comunidade numerosa? | Sim — é uma **conjunção de propriedades** que o grafo expressa como duas arestas saindo do mesmo nó | Quais províncias possuem, ao mesmo tempo, `HAS_WAGE` de alta remuneração e `HAS_COMMUNITY` com grande comunidade brasileira? |
-| 5 | A imigração 2011–2021 se concentrou nas províncias de maior salário? | Parcialmente — agregação por período; o grafo torna visível o **caminho** | Existe um caminho Brasil → período 2011–2021 → província cujo salário está no grupo mais alto? |
+| 5 | A imigração 2011–2021 se concentrou nas províncias de maior salário? | Parcialmente — agregação por período; o grafo torna visível o **caminho** | Existe um caminho Brasil ← residência permanente 2011–2021 (ARRIVED_IN) ← província → salário no grupo mais alto (HAS_WAGE)? |
 | 6 | Onde salário alto coincide com moradia acessível? | Sim — conjunção de dois perfis no mesmo nó | Quais províncias concentram, no mesmo nó, perfil salarial alto e perfil habitacional acessível? |
 | 7 | Onde a comunidade é numerosa e a moradia é menos acessível? | Sim — conjunção de dois perfis | Quais províncias ligam comunidade numerosa a moradia inacessível? |
 | 8 | Como se comparam os 5 maiores vs 5 menores em comunidade? | Parcialmente — o dashboard faz a mediana; o grafo revela **agrupamentos** | Quais províncias formam **comunidades** de perfil semelhante (alta vs baixa presença brasileira)? |
@@ -44,11 +44,13 @@ Usamos um grafo de propriedades com nós agregados (não pessoas individuais, po
 
 Relações:
 
-- `(:Province)-[:HAS_WAGE {median, low, high, reference_period}]->(:Occupation)`
+- `(:Province)-[:HAS_WAGE {median, reference_period}]->(:Occupation)`
 - `(:Province)-[:HAS_COMMUNITY {count, census_year}]->(:Country {name:'Brazil'})`
 - `(:Province)-[:ARRIVED_IN {period, count}]->(:Country {name:'Brazil'})`
 - `(:Province)-[:HAS_HOUSING {tenure, indicator, value}]->(:HousingIndicator)`
+- `(:Period {code:'2011-2021'})-[:CONCENTRATES {origin, count}]->(:Province)` (brasileiros que obtiveram residência permanente no período; usada no caminho do Q2′)
 - `(:Province)-[:SIMILAR_TO {metric}]->(:Province)` (similaridade por faixa)
+- `(:Source)-[:SOURCED_FROM]->(:Occupation|:Country|:HousingIndicator)` (procedência de cada fonte)
 
 ## 5. Equivalência em Oracle PGQL
 

@@ -10,7 +10,7 @@
 // ---------------------------------------------------------------------
 MERGE (o:Occupation {noc:'NOC_21232', name:'Software developers and programmers'});
 MERGE (c:Country {name:'Brazil'});
-MERGE (pr2011:Period {code:'2011-2021', label:'Chegada 2011 a 2021'});
+MERGE (pr2011:Period {code:'2011-2021', label:'Residência permanente 2011 a 2021'});
 MERGE (h:HousingIndicator {code:'PCT_UNAFFORDABLE', label:'Percent of households in unaffordable housing'});
 
 MERGE (bc:Province {dguid:'2021A000259', name:'British Columbia', code:'BC'});
@@ -62,7 +62,7 @@ MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='NWT' MERGE (p)-[:H
 MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='NU' MERGE (p)-[:HAS_COMMUNITY {count:10, census_year:2021}]->(c);
 
 // ---------------------------------------------------------------------
-// 3. ARRIVED_IN (chegadas 2011-2021)
+// 3. ARRIVED_IN (brasileiros que obtiveram residência permanente em 2011-2021)
 // ---------------------------------------------------------------------
 MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='ON' MERGE (p)-[:ARRIVED_IN {period:'2011-2021', count:12070}]->(c);
 MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='BC' MERGE (p)-[:ARRIVED_IN {period:'2011-2021', count:6065}]->(c);
@@ -74,6 +74,21 @@ MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='SK' MERGE (p)-[:AR
 MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='NB' MERGE (p)-[:ARRIVED_IN {period:'2011-2021', count:205}]->(c);
 MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='PEI' MERGE (p)-[:ARRIVED_IN {period:'2011-2021', count:60}]->(c);
 MATCH (p:Province), (c:Country {name:'Brazil'}) WHERE p.code='NL' MERGE (p)-[:ARRIVED_IN {period:'2011-2021', count:50}]->(c);
+
+// ---------------------------------------------------------------------
+// 3b. CONCENTRATES (período 2011-2021 → província; brasileiros que obtiveram residência permanente no período)
+// Mesmo valor de ARRIVED_IN, mas ligado ao nó Period, como no desenho do modelo.
+// ---------------------------------------------------------------------
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='ON' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:12070}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='BC' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:6065}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='QC' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:5285}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='AB' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:1985}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='MB' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:1495}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='NS' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:305}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='SK' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:220}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='NB' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:205}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='PEI' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:60}]->(p);
+MATCH (pr:Period {code:'2011-2021'}), (p:Province) WHERE p.code='NL' MERGE (pr)-[:CONCENTRATES {origin:'Brazil', count:50}]->(p);
 
 // ---------------------------------------------------------------------
 // 4. HAS_HOUSING (inquilinos em moradia inacessível, %)
@@ -118,10 +133,9 @@ WHERE a <> b AND abs(wa.median - wb.median) <= 0.01
 RETURN a.name AS provincia, b.name AS provincia_similar, wa.median AS mediana
 ORDER BY a.name;
 
-// Q02' — Caminho Brasil → período → província (maior volume)
-MATCH (c:Country {name:'Brazil'})<-[r:ARRIVED_IN]-(p:Province)
-WHERE r.period = '2011-2021'
-RETURN p.name AS provincia, r.count AS chegadas_2011_2021
+// Q02' — Caminho período 2011-2021 → província → Brasil (maior volume)
+MATCH (pr:Period {code:'2011-2021'})-[r:CONCENTRATES]->(p:Province)-[:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+RETURN p.name AS provincia, r.count AS residentes_permanentes_2011_2021
 ORDER BY r.count DESC;
 
 // Q03' — Províncias com acessibilidade habitacional semelhante
@@ -139,10 +153,10 @@ WHERE w.median >= 45.67 AND cm.count >= 1122.5
 RETURN p.name AS provincia, w.median AS salario_mediano, cm.count AS brasileiros
 ORDER BY w.median DESC, cm.count DESC;
 
-// Q05' — Chegada recente → província de salário alto
+// Q05' — Residência permanente 2011-2021 → província de salário alto
 MATCH (c:Country {name:'Brazil'})<-[r:ARRIVED_IN]-(p:Province)-[w:HAS_WAGE]->(:Occupation)
 WHERE r.period='2011-2021' AND w.median >= 45.67
-RETURN p.name AS provincia, r.count AS chegadas, w.median AS salario
+RETURN p.name AS provincia, r.count AS residentes_permanentes_2011_2021, w.median AS salario
 ORDER BY r.count DESC;
 
 // Q06' — Salário alto + moradia acessível no mesmo nó

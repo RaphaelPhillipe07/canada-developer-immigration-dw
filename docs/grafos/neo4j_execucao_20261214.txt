@@ -1,0 +1,166 @@
+# Execução de docs/grafos/consultas_grafos.cypher
+# Servidor: "Neo4j Kernel 5.26.0 community" (bolt://127.0.0.1:7687, banco local isolado, vazio no início)
+# Início: 2026-12-14 16:55:35 -0300
+# Cada bloco mostra o comando exato enviado e a saída do cypher-shell na mesma execução.
+
+----------------------------------------------------------------
+// ---------------------------------------------------------------------
+// Q01' — Mesma faixa salarial (similaridade)
+// ---------------------------------------------------------------------
+MATCH (a:Province)-[wa:HAS_WAGE]->(:Occupation)
+MATCH (b:Province)-[wb:HAS_WAGE]->(:Occupation)
+WHERE a <> b AND abs(wa.median - wb.median) <= 0.01
+RETURN a.name AS provincia, b.name AS provincia_similar, wa.median AS mediana
+ORDER BY a.name;
+-- resultado:
+provincia, provincia_similar, mediana
+"Alberta", "Saskatchewan", 48.08
+"Alberta", "Ontario", 48.08
+"New Brunswick", "Quebec", 45.67
+"Ontario", "Saskatchewan", 48.08
+"Ontario", "Alberta", 48.08
+"Quebec", "New Brunswick", 45.67
+"Saskatchewan", "Alberta", 48.07
+"Saskatchewan", "Ontario", 48.07
+
+----------------------------------------------------------------
+// Q02' — Caminho período 2011-2021 → província → Brasil (maior volume)
+MATCH (pr:Period {code:'2011-2021'})-[r:CONCENTRATES]->(p:Province)-[:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+RETURN p.name AS provincia, r.count AS residentes_permanentes_2011_2021
+ORDER BY r.count DESC;
+-- resultado:
+provincia, residentes_permanentes_2011_2021
+"Ontario", 12070
+"British Columbia", 6065
+"Quebec", 5285
+"Alberta", 1985
+"Manitoba", 1495
+"Nova Scotia", 305
+"Saskatchewan", 220
+"New Brunswick", 205
+"Prince Edward Island", 60
+"Newfoundland and Labrador", 50
+
+----------------------------------------------------------------
+// Q03' — Províncias com acessibilidade habitacional semelhante
+MATCH (a:Province)-[ha:HAS_HOUSING]->(:HousingIndicator)
+MATCH (b:Province)-[hb:HAS_HOUSING]->(:HousingIndicator)
+WHERE a <> b AND ha.tenure='RENTER' AND hb.tenure='RENTER'
+  AND abs(ha.value - hb.value) <= 0.5
+RETURN a.name AS provincia, b.name AS provincia_similar, ha.value AS inacessibilidade
+ORDER BY a.name;
+-- resultado:
+provincia, provincia_similar, inacessibilidade
+"Alberta", "Manitoba", 34.0
+"Manitoba", "Saskatchewan", 33.5
+"Manitoba", "Alberta", 33.5
+"Quebec", "Yukon", 25.2
+"Saskatchewan", "Manitoba", 33.1
+"Yukon", "Quebec", 24.9
+
+----------------------------------------------------------------
+// Q04' — Salário alto + comunidade numerosa no mesmo nó
+MATCH (p:Province)-[w:HAS_WAGE]->(:Occupation)
+MATCH (p)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+WHERE w.median >= 45.67 AND cm.count >= 1122.5
+RETURN p.name AS provincia, w.median AS salario_mediano, cm.count AS brasileiros
+ORDER BY w.median DESC, cm.count DESC;
+-- resultado:
+provincia, salario_mediano, brasileiros
+"British Columbia", 52.4, 8765
+"Ontario", 48.08, 23120
+"Alberta", 48.08, 3800
+"Quebec", 45.67, 9700
+
+----------------------------------------------------------------
+// Q05' — Residência permanente 2011-2021 → província de salário alto
+MATCH (c:Country {name:'Brazil'})<-[r:ARRIVED_IN]-(p:Province)-[w:HAS_WAGE]->(:Occupation)
+WHERE r.period='2011-2021' AND w.median >= 45.67
+RETURN p.name AS provincia, r.count AS residentes_permanentes_2011_2021, w.median AS salario
+ORDER BY r.count DESC;
+-- resultado:
+provincia, residentes_permanentes_2011_2021, salario
+"Ontario", 12070, 48.08
+"British Columbia", 6065, 52.4
+"Quebec", 5285, 45.67
+"Alberta", 1985, 48.08
+"Saskatchewan", 220, 48.07
+"New Brunswick", 205, 45.67
+
+----------------------------------------------------------------
+// Q06' — Salário alto + moradia acessível no mesmo nó
+MATCH (p:Province)-[w:HAS_WAGE]->(:Occupation)
+MATCH (p)-[hh:HAS_HOUSING]->(:HousingIndicator)
+WHERE hh.tenure='RENTER' AND w.median >= 45.67 AND hh.value <= 33.30
+RETURN p.name AS provincia, w.median AS salario, hh.value AS inacessibilidade
+ORDER BY hh.value;
+-- resultado:
+provincia, salario, inacessibilidade
+"Quebec", 45.67, 25.2
+"New Brunswick", 45.67, 28.0
+"Saskatchewan", 48.07, 33.1
+
+----------------------------------------------------------------
+// Q07' — Comunidade numerosa + moradia inacessível no mesmo nó
+MATCH (p:Province)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+MATCH (p)-[hh:HAS_HOUSING]->(:HousingIndicator)
+WHERE hh.tenure='RENTER' AND cm.count >= 1122.5 AND hh.value >= 33.30
+RETURN p.name AS provincia, cm.count AS brasileiros, hh.value AS inacessibilidade
+ORDER BY cm.count DESC;
+-- resultado:
+provincia, brasileiros, inacessibilidade
+"Ontario", 23120, 38.4
+"British Columbia", 8765, 37.8
+"Alberta", 3800, 34.0
+"Manitoba", 1810, 33.5
+
+----------------------------------------------------------------
+// Q08' — Comunidades por presença brasileira (somente as 10 províncias)
+MATCH (p:Province)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+WHERE NOT p.code IN ['YK','NWT','NU']
+WITH p, cm.count AS n, CASE WHEN cm.count >= 1122.5 THEN 'ALTA' ELSE 'BAIXA' END AS grupo
+RETURN grupo, collect(p.name) AS provincias, size(collect(p.name)) AS quantidade
+ORDER BY grupo DESC;
+-- resultado:
+grupo, provincias, quantidade
+"BAIXA", ["Prince Edward Island", "Newfoundland and Labrador", "New Brunswick", "Saskatchewan", "Nova Scotia"], 5
+"ALTA", ["Manitoba", "Alberta", "British Columbia", "Quebec", "Ontario"], 5
+
+----------------------------------------------------------------
+// Q09' — Hub central (nó com mais arestas de perfil)
+MATCH (p:Province)-[r]->()
+WITH p, count(r) AS grau, count(DISTINCT type(r)) AS tipos
+RETURN p.name AS provincia, grau, tipos
+ORDER BY tipos DESC, grau DESC;
+-- resultado:
+provincia, grau, tipos
+"Ontario", 5, 5
+"Alberta", 5, 5
+"Quebec", 5, 5
+"Saskatchewan", 5, 5
+"New Brunswick", 5, 5
+"Manitoba", 5, 5
+"British Columbia", 4, 4
+"Newfoundland and Labrador", 4, 4
+"Nova Scotia", 4, 4
+"Prince Edward Island", 3, 3
+"Yukon", 2, 2
+"Northwest Territories", 2, 2
+"Nunavut", 2, 2
+
+----------------------------------------------------------------
+// Q10' — Ausência da aresta HAS_WAGE
+MATCH (p:Province)
+WHERE NOT EXISTS { (p)-[:HAS_WAGE]->(:Occupation) }
+OPTIONAL MATCH (p)-[cm:HAS_COMMUNITY]->(:Country {name:'Brazil'})
+OPTIONAL MATCH (p)-[hh:HAS_HOUSING {tenure:'RENTER'}]->(:HousingIndicator)
+RETURN p.name AS provincia, cm.count AS brasileiros, hh.value AS inacessibilidade
+ORDER BY cm.count DESC;
+-- resultado:
+provincia, brasileiros, inacessibilidade
+"Prince Edward Island", 85, 30.2
+"Northwest Territories", 10, 15.6
+"Nunavut", 10, 5.2
+"Yukon", 0, 24.9
+
+# Fim: 2026-12-14 16:59:54 -0300

@@ -1,0 +1,328 @@
+{
+  "style": {
+    "font-family": "sans-serif",
+    "background-color": "#ffffff",
+    "background-image": "",
+    "background-size": "100%",
+    "node-color": "#ffffff",
+    "border-width": 4,
+    "border-color": "#000000",
+    "radius": 50,
+    "node-padding": 5,
+    "node-margin": 2,
+    "outside-position": "auto",
+    "node-icon-image": "",
+    "node-background-image": "",
+    "icon-position": "inside",
+    "icon-size": 64,
+    "caption-position": "inside",
+    "caption-max-width": 200,
+    "caption-color": "#000000",
+    "caption-font-size": 50,
+    "caption-font-weight": "normal",
+    "label-position": "inside",
+    "label-display": "pill",
+    "label-color": "#000000",
+    "label-background-color": "#ffffff",
+    "label-border-color": "#000000",
+    "label-border-width": 4,
+    "label-font-size": 40,
+    "label-padding": 5,
+    "label-margin": 4,
+    "directionality": "directed",
+    "detail-position": "inline",
+    "detail-orientation": "parallel",
+    "arrow-width": 5,
+    "arrow-color": "#000000",
+    "margin-start": 5,
+    "margin-end": 5,
+    "margin-peer": 20,
+    "attachment-start": "normal",
+    "attachment-end": "normal",
+    "relationship-icon-image": "",
+    "type-color": "#000000",
+    "type-background-color": "#ffffff",
+    "type-border-color": "#000000",
+    "type-border-width": 0,
+    "type-font-size": 16,
+    "type-padding": 5,
+    "property-position": "outside",
+    "property-alignment": "colon",
+    "property-color": "#000000",
+    "property-font-size": 16,
+    "property-font-weight": "normal"
+  },
+  "nodes": [
+    {
+      "id": "n0",
+      "position": {
+        "x": 783.4000000000001,
+        "y": 467.45
+      },
+      "caption": "",
+      "labels": [
+        "Province"
+      ],
+      "properties": {
+        "dguid": "String (chave)",
+        "name": "String",
+        "code": "String"
+      },
+      "style": {
+        "node-color": "#fcdc00",
+        "radius": 85,
+        "label-font-size": 22,
+        "property-font-size": 20,
+        "label-border-width": 3
+      }
+    },
+    {
+      "id": "n1",
+      "position": {
+        "x": 75,
+        "y": 467.45
+      },
+      "caption": "",
+      "labels": [
+        "Period"
+      ],
+      "properties": {
+        "code": "String (chave)",
+        "label": "String"
+      },
+      "style": {
+        "node-color": "#a4dd00",
+        "radius": 85,
+        "label-font-size": 22,
+        "property-font-size": 20,
+        "label-border-width": 3
+      }
+    },
+    {
+      "id": "n2",
+      "position": {
+        "x": 1491.8000000000002,
+        "y": 50
+      },
+      "caption": "",
+      "labels": [
+        "Occupation"
+      ],
+      "properties": {
+        "noc": "String (chave)",
+        "name": "String"
+      },
+      "style": {
+        "node-color": "#73d8ff",
+        "radius": 85,
+        "label-font-size": 22,
+        "property-font-size": 20,
+        "label-border-width": 3
+      }
+    },
+    {
+      "id": "n3",
+      "position": {
+        "x": 1491.8000000000002,
+        "y": 467.45
+      },
+      "caption": "",
+      "labels": [
+        "Country"
+      ],
+      "properties": {
+        "name": "String (chave)"
+      },
+      "style": {
+        "node-color": "#fda1ff",
+        "radius": 85,
+        "label-font-size": 22,
+        "property-font-size": 20,
+        "label-border-width": 3
+      }
+    },
+    {
+      "id": "n4",
+      "position": {
+        "x": 1491.8000000000002,
+        "y": 884.9
+      },
+      "caption": "",
+      "labels": [
+        "HousingIndicator"
+      ],
+      "properties": {
+        "code": "String (chave)",
+        "label": "String"
+      },
+      "style": {
+        "node-color": "#fe9200",
+        "radius": 85,
+        "label-font-size": 22,
+        "property-font-size": 20,
+        "label-border-width": 3
+      }
+    },
+    {
+      "id": "n5",
+      "position": {
+        "x": 2200.2000000000003,
+        "y": 467.45
+      },
+      "caption": "",
+      "labels": [
+        "Source"
+      ],
+      "properties": {
+        "code": "String (chave)",
+        "name": "String"
+      },
+      "style": {
+        "node-color": "#cccccc",
+        "radius": 85,
+        "label-font-size": 22,
+        "property-font-size": 20,
+        "label-border-width": 3
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "n0",
+      "fromId": "n1",
+      "toId": "n0",
+      "type": "CONCENTRATES",
+      "properties": {
+        "origin": "String",
+        "count": "Integer"
+      },
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n1",
+      "fromId": "n0",
+      "toId": "n2",
+      "type": "HAS_WAGE",
+      "properties": {
+        "median": "Float",
+        "reference_period": "String"
+      },
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n2",
+      "fromId": "n0",
+      "toId": "n3",
+      "type": "HAS_COMMUNITY",
+      "properties": {
+        "count": "Integer",
+        "census_year": "Integer"
+      },
+      "style": {
+        "detail-position": "above",
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n3",
+      "fromId": "n0",
+      "toId": "n3",
+      "type": "ARRIVED_IN",
+      "properties": {
+        "period": "String",
+        "count": "Integer"
+      },
+      "style": {
+        "detail-position": "below",
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n4",
+      "fromId": "n0",
+      "toId": "n4",
+      "type": "HAS_HOUSING",
+      "properties": {
+        "tenure": "String",
+        "indicator": "String",
+        "value": "Float"
+      },
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n5",
+      "fromId": "n0",
+      "toId": "n0",
+      "type": "SIMILAR_TO",
+      "properties": {
+        "metric": "String"
+      },
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n6",
+      "fromId": "n5",
+      "toId": "n2",
+      "type": "SOURCED_FROM",
+      "properties": {},
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n7",
+      "fromId": "n5",
+      "toId": "n3",
+      "type": "SOURCED_FROM",
+      "properties": {},
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    },
+    {
+      "id": "n8",
+      "fromId": "n5",
+      "toId": "n4",
+      "type": "SOURCED_FROM",
+      "properties": {},
+      "style": {
+        "type-font-size": 20,
+        "property-font-size": 18,
+        "arrow-width": 4,
+        "margin-peer": 40
+      }
+    }
+  ]
+}

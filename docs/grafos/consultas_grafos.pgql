@@ -45,7 +45,8 @@ WHERE a <> b AND abs(wa.median - wb.median) <= 0.01
 ORDER BY a.name;
 
 -- ---------------------------------------------------------------------
--- Q2' — Caminho Brasil → período → província (maior volume)
+-- Q2' — Chegadas 2011-2021 por província (no Cypher, o caminho percorre
+--       Period -[:CONCENTRATES]-> Province -[:HAS_COMMUNITY]-> Brazil)
 -- ---------------------------------------------------------------------
 SELECT p.name AS provincia, r.count AS chegadas_2011_2021
 FROM MATCH (c:Country {name:'Brazil'})<-[r:ARRIVED_IN]-(p:Province)
