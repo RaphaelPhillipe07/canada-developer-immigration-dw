@@ -104,7 +104,7 @@ footer a{color:var(--green)}
       <div class="step"><h4>Entrega 4</h4><p>Grafos, perguntas relacionais e comparação com dashboards.</p></div>
     </div>
     <div class="grid">
-      <div class="card"><span class="badge">Documento</span><h3>Trabalho escrito final</h3><p>83 páginas, com a Seção 11 e os apêndices A (Oracle) e B (grafos).</p><a href="./dw_canada.pdf">Abrir PDF →</a></div>
+      <div class="card"><span class="badge">Documento</span><h3>Trabalho escrito final</h3><p>67 páginas, com o modelo de grafos, os resultados e as evidências de execução.</p><a href="./dw_canada.pdf">Abrir PDF →</a></div>
       <div class="card"><span class="badge">Apresentação</span><h3>Deck de slides</h3><p>Deck de defesa com 14 seções.</p><a href="./slides/">Abrir slides →</a></div>
       <div class="card"><span class="badge">Painéis</span><h3>Dashboard das 10 consultas</h3><p>Mapa, gráficos e tabelas por província.</p><a href="./consultas-analiticas.html">Abrir dashboard →</a></div>
       <div class="card"><span class="badge">Grafos</span><h3>Entrega 4</h3><p>Modelo, Cypher/PGQL, result sets e comparação.</p><a href="#e4" data-jump="e4">Ver grafos →</a></div>
@@ -115,7 +115,7 @@ footer a{color:var(--green)}
     <h2>Entrega 1 — Projeto e desenho</h2>
     <p>Definição do problema, meta SMART única, dicionário das fontes, análise exploratória, impacto das transformações e modelo dimensional (constelação de fatos).</p>
     <div class="grid">
-      <div class="card"><h3>Trabalho escrito</h3><p>Documento final com a Seção 11 e os apêndices A/B.</p><a href="./dw_canada.pdf">Abrir PDF →</a></div>
+      <div class="card"><h3>Trabalho escrito</h3><p>Relatório final com a modelagem, as consultas e as evidências de execução.</p><a href="./dw_canada.pdf">Abrir PDF →</a></div>
       <div class="card"><h3>Slides</h3><p>Apresentação HTML com 14 seções.</p><a href="./slides/">Abrir slides →</a></div>
       <div class="card"><h3>Dicionário OLTP</h3><p>Documentação das fontes de origem.</p><a href="./dicionario_oltp.md">Ver →</a></div>
       <div class="card"><h3>EDA</h3><p>Análise exploratória das bases.</p><a href="./eda_oltp.md">Ver →</a></div>
@@ -143,7 +143,7 @@ footer a{color:var(--green)}
       <div class="card"><h3>Dashboard</h3><p>Dashboard interativo das 10 consultas.</p><a href="./consultas-analiticas.html">Abrir →</a></div>
       <div class="card"><h3>Consultas Q01–Q10</h3><p>Script SQL executado no Oracle.</p><a href="../sql/consultas_analiticas_oracle.sql">Ver SQL →</a></div>
       <div class="card"><h3>Planilha</h3><p>Resultados_Consultas_Analiticas.xlsx.</p><a href="../evidence/consultas/Resultados_Consultas_Analiticas.xlsx">Baixar →</a></div>
-      <div class="card"><h3>Prints</h3><p>Capturas dos resultados Oracle.</p><a href="../evidence/oracle/screenshots/">Ver pasta →</a></div>
+      <div class="card"><h3>Prints</h3><p>Imagens geradas a partir dos resultados em CSV; o log do SQL*Plus está na aba Evidências.</p><a href="../evidence/oracle/screenshots/">Ver pasta →</a></div>
       <div class="card"><h3>Contagens e duplicatas</h3><p>Verificação das 16 tabelas.</p><a href="../sql/verificacao_oracle.sql">Ver SQL →</a></div>
     </div>
   </section>
@@ -153,13 +153,14 @@ footer a{color:var(--green)}
     <p>Modelo de grafo de propriedades, perguntas adaptadas para relações e ausência de relações, comandos Cypher/PGQL e comparação com os dashboards.</p>
     <div class="verdict"><b>Diferencial:</b> as perguntas atuais são, em sua maioria, de ranking/agregação — mais adequadas a dashboards. Por isso, propusemos perguntas <b>semelhantes</b> que exploram o que o grafo faz melhor: relações, caminhos, similaridade e ausência de aresta.</div>
     <div class="grid">
+      <div class="card"><h3>Relatório e slides finais</h3><p>Relatório de 67 páginas e apresentação de 26 slides.</p><a href="./dw_canada.pdf">Relatório (PDF) →</a><br><a href="./slides/slides_grafos.pdf">Slides (PDF) →</a></div>
       <div class="card"><h3>Justificativa</h3><p>Tabela de adequação e perguntas alternativas.</p><a href="./grafos/justificativa_grafos.md">Ver →</a></div>
-      <div class="card"><h3>Modelo Arrows.app</h3><p>Nós e relações do grafo (JSON).</p><a href="./grafos/modelo_grafo_arrows.json">Ver →</a></div>
+      <div class="card"><h3>Modelo Arrows.app</h3><p>Nós e relações do grafo (JSON).</p><a href="./grafos/arrows/modelo_grafo_arrows.json">Ver →</a></div>
       <div class="card"><h3>Comandos Cypher</h3><p>10 consultas de resposta.</p><a href="./grafos/consultas_grafos.cypher">Ver →</a></div>
-      <div class="card"><h3>Equivalência PGQL</h3><p>CREATE PROPERTY GRAPH + Q01′–Q10′.</p><a href="./grafos/consultas_grafos.pgql">Ver →</a></div>
+      <div class="card"><h3>Equivalência PGQL</h3><p>Comandos equivalentes para referência; não executados no Oracle.</p><a href="./grafos/consultas_grafos.pgql">Ver →</a></div>
       <div class="card"><h3>Result sets</h3><p>Comparação dashboard×grafo e resultados.</p><a href="./grafos/resultados_grafos.md">Ver →</a></div>
-      <div class="card"><h3>Execução no Neo4j</h3><p>Result sets reais de Q01′–Q10′.</p><a href="./grafos/neo4j_execucao.txt">Ver →</a></div>
-      <div class="card"><h3>Comparação visual</h3><p>Dashboard × grafo lado a lado (Q04, Q06, Q07, Q08 e Q10).</p><a href="./grafos/comparacao_visual.html">Abrir →</a></div>
+      <div class="card"><h3>Execução no Neo4j</h3><p>Comandos e resultados das dez consultas executadas em 14/12/2026.</p><a href="./grafos/neo4j_execucao_20261214.txt">Ver log →</a></div>
+      <div class="card"><h3>Comparação visual</h3><p>Dashboard e grafo lado a lado nas dez perguntas.</p><a href="./slides/slides_grafos.pdf">Ver slides finais →</a></div>
       <div class="card"><h3>Guia Neo4j</h3><p>Como executar as consultas em um Neo4j real.</p><a href="./grafos/NEO4J.md">Ver →</a></div>
     </div>
 
@@ -178,7 +179,7 @@ footer a{color:var(--green)}
     <div class="gslide">
       <span class="eyebrow">Modelo de propriedades (Arrows.app)</span>
       <h3>Nós e arestas</h3>
-      <img src="./grafos/modelo_grafo_arrows.png" alt="Modelo de grafo">
+      <img src="./grafos/arrows/modelo_grafo_arrows.png" alt="Modelo de grafo">
       <p>Nós: Province, Occupation, Country, Period, HousingIndicator e Source. Arestas: HAS_WAGE, HAS_COMMUNITY, ARRIVED_IN, HAS_HOUSING, CONCENTRATES, SIMILAR_TO e SOURCED_FROM.</p>
     </div>
     <div class="gslide">
@@ -187,10 +188,10 @@ footer a{color:var(--green)}
       <table>
         <tr><th>Pergunta</th><th>Grafo adequado?</th><th>Nova pergunta</th></tr>
         <tr><td>1 Maiores salários</td><td>Não</td><td>Mesma faixa salarial</td></tr>
-        <tr><td>2 Brasileiros</td><td>Parcial</td><td>Caminho Brasil→período→província</td></tr>
+        <tr><td>2 Brasileiros</td><td>Parcial</td><td>Caminho período→província→Brasil</td></tr>
         <tr><td>3 Moradia cara</td><td>Não</td><td>Acessibilidade semelhante</td></tr>
         <tr><td>4 Salário+comunidade</td><td>Sim</td><td>Duas arestas no mesmo nó</td></tr>
-        <tr><td>5 Chegadas×salário</td><td>Parcial</td><td>Caminho chegada→salário alto</td></tr>
+        <tr><td>5 Residência permanente × salário</td><td>Parcial</td><td>Residência permanente e salário alto</td></tr>
         <tr><td>6 Salário+moradia</td><td>Sim</td><td>Conjunção de perfis</td></tr>
         <tr><td>7 Comunidade+moradia</td><td>Sim</td><td>Conjunção de perfis</td></tr>
         <tr><td>8 Top vs bottom</td><td>Parcial</td><td>Agrupamento/comunidades</td></tr>
@@ -210,8 +211,8 @@ footer a{color:var(--green)}
     </div>
     <div class="gslide">
       <span class="eyebrow">Q09′ — hub central</span>
-      <h3>Ontario, BC, Quebec e Alberta (3 tipos de aresta)</h3>
-      <img src="./grafos/grafo_q09_hub.png" alt="Q09">
+      <h3>Seis províncias empatadas com grau de saída 5</h3>
+      <img class="illustration" src="./grafos/neo4j_browser/Q09.png" alt="Consulta Q09′ e seu resultado no Neo4j Browser"><p>O grau conta as relações de saída, inclusive as de similaridade.</p>
     </div>
     <div class="gslide">
       <span class="eyebrow">Q10′ — ausência de HAS_WAGE</span>
@@ -223,7 +224,7 @@ footer a{color:var(--green)}
       <span class="eyebrow">Conclusão</span>
       <h3>Dashboard × grafo</h3>
       <div class="verdict"><b>Dashboard vence</b> em ranking e agregação (1, 3 e 9). <b>Grafo vence</b> em relação, conjunção e ausência (4, 6, 7, 8 e 10).</div>
-      <p>Comandos: <code>grafos/consultas_grafos.cypher</code> (Neo4j) e <code>grafos/consultas_grafos.pgql</code> (Oracle). Result sets e comparação em <code>grafos/resultados_grafos.md</code>.</p>
+      <p>Comandos: <code>grafos/consultas_grafos.cypher</code> (Neo4j) e <code>grafos/consultas_grafos.pgql</code> (referência não executada). Result sets e comparação em <code>grafos/resultados_grafos.md</code>.</p>
     </div>
   </section>
 
@@ -241,7 +242,14 @@ footer a{color:var(--green)}
 
   <section id="evidencias">
     <h2>Evidências</h2>
-    <p>Logs, contagens, consultas, exports CSV e prints das execuções Oracle.</p>
+    <p>Os registros abaixo separam a execução dos grafos no Neo4j das execuções de Oracle e Pentaho das entregas anteriores.</p>
+    <h3>Entrega 4 · Neo4j e Arrows.app</h3>
+    <div class="grid">
+      <div class="card"><h3>Execução no Neo4j · 14/12/2026</h3><p>Log com os comandos e as saídas das dez consultas.</p><a href="./grafos/neo4j_execucao_20261214.txt">Abrir log →</a></div>
+      <div class="card"><h3>Capturas do Neo4j Browser</h3><p>Consulta e resultado na mesma tela.</p><a href="./grafos/neo4j_browser/Q01.png">Q01′</a> · <a href="./grafos/neo4j_browser/Q02.png">Q02′</a> · <a href="./grafos/neo4j_browser/Q03.png">Q03′</a> · <a href="./grafos/neo4j_browser/Q04.png">Q04′</a> · <a href="./grafos/neo4j_browser/Q05.png">Q05′</a> · <a href="./grafos/neo4j_browser/Q06.png">Q06′</a> · <a href="./grafos/neo4j_browser/Q07.png">Q07′</a> · <a href="./grafos/neo4j_browser/Q08.png">Q08′</a> · <a href="./grafos/neo4j_browser/Q09.png">Q09′</a> · <a href="./grafos/neo4j_browser/Q10.png">Q10′</a></div>
+      <div class="card"><h3>Modelo do Arrows.app</h3><p>Diagrama e arquivo editável.</p><a href="./grafos/arrows/modelo_grafo_arrows.png">Diagrama (PNG) →</a><br><a href="./grafos/arrows/modelo_grafo_arrows.json">Modelo (JSON) →</a></div>
+    </div>
+    <h3 style="margin-top:26px">Entregas anteriores · Oracle e Pentaho</h3>
     <div class="grid">
       <div class="card"><h3>DDL</h3><p>01_ddl.log — criação do schema, 0 erros.</p><a href="../evidence/oracle/01_ddl.log">Ver →</a></div>
       <div class="card"><h3>Carga completa</h3><p>03_pdi_carga_1.log — 17 result=[true].</p><a href="../evidence/oracle/03_pdi_carga_1.log">Ver →</a></div>
